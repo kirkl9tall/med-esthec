@@ -9,7 +9,6 @@ const BOOKING_URL = "https://app.arzt-direkt.de/hausarztpraxis-zuerich/booking";
 const ALL_TREATMENTS = [
   { slug: "beratung", name: "Ärztliche Beratung" },
   { slug: "hyaluron", name: "Hyaluron / Filler" },
-  { slug: "botox", name: "Botox® Faltenbehandlung" },
   { slug: "endolifting", name: "Endolifting Laser" },
   { slug: "secretpro", name: "SecretPro RF & CO₂" },
   { slug: "sculptra", name: "Sculptra® Biostimulator" },
@@ -28,12 +27,10 @@ export default function TreatmentPage() {
   const [lang, setLang] = useState<Lang>("de");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const zones = [{"title": "Axilläre Hyperhidrose (beide Achseln)", "desc": "Der Klassiker: Vollständige Blockade der Schweissdrüsen unter beiden Armen. CHF 700.– all-inclusive.", "price": "CHF 700.–"}, {"title": "Palmare Hyperhidrose (Hände)", "desc": "Behandlung bei ständig feuchten Händen vor geschäftlichen Meetings und Händeschütteln.", "price": "auf Anfrage"}, {"title": "Plantare Hyperhidrose (Füsse)", "desc": "Gezielte Injektionen zur Verminderung von Fussschweiss und Reizungen.", "price": "auf Anfrage"}, {"title": "Kombination mit Faltenbehandlung", "desc": "Attraktive Kombinationsmöglichkeiten mit Gesichts-Botox bei Ihrem Praxistermin.", "price": "Kombi-Tarif"}];
-  const steps = [{"title": "Minor-Schweiss-Test (Jod-Stärke-Test)", "desc": "Bei Bedarf exakte Sichtbarmachung der überaktiven Schweissdrüsen-Areale."}, {"title": "Desinfektion & Betäubungscreme", "desc": "Vorbereitung der Haut für ein schmerzarmes Injektionserlebnis."}, {"title": "Rasterförmige Mikro-Injektionen", "desc": "Gleichmässiges Setzen winziger Botox-Depots im Abstand von ca. 1 bis 1,5 cm."}, {"title": "Sofortige Gesellschaftsfähigkeit", "desc": "Keine Ausfallzeit; Sie können unmittelbar in Ihren Alltag zurückkehren."}];
-  const faqs = [{"q": "Wie viel kostet die Hyperhidrose-Behandlung bei MedEsthec?", "a": "Die Behandlung beider Achseln mit hochdosiertem Qualitäts-Botox kostet pauschal CHF 700.–. Der Preis beinhaltet die Voruntersuchung, das Medikament sowie eine Nachkontrolle nach 14 Tagen."}, {"q": "Wann setzt die Wirkung ein und wie lange hält sie an?", "a": "Die Schweissreduktion beginnt nach 2 bis 4 Tagen spürbar und erreicht nach ca. 10 bis 14 Tagen ihr volles Maximum. Die Wirkung hält im Durchschnitt 6 bis 12 Monate an."}, {"q": "Ist die Behandlung schmerzhaft?", "a": "Die Injektionen in die Achselhöhle erfolgen mit extrem dünnen Spezialnadeln. Die meisten Patienten verspüren nur ein leichtes Pieksen, das dank lokaler Kühlung oder Betäubungscreme problemlos toleriert wird."}, {"q": "Ist es schädlich für den Körper, wenn die Achseln nicht mehr schwitzen?", "a": "Nein. Die Achselhöhlen machen weniger als 1–2 % der gesamten Körperoberfläche aus. Die lebenswichtige Thermoregulation des Körpers wird problemlos über die restlichen Millionen Schweissdrüsen der Haut gewährleistet."}, {"q": "Was muss ich vor und nach der Behandlung beachten?", "a": "Rasieren Sie die Achseln bitte 24 Stunden vor dem Termin. Nach der Behandlung sollten Sie für 24 Stunden auf schweisstreibenden Sport, Sauna und Deodorants mit Alkohol verzichten."}];
-  const sidebarInfo = [{"label": "Standort", "val": "Seefeldstrasse 187, 8008 Zürich"}, {"label": "Arzt", "val": "Dipl. Arzt Awad Abuawad"}, {"label": "Wirkstoff", "val": "Botulinumtoxin Typ A"}, {"label": "Wirkdauer", "val": "6 bis 12 Monate"}, {"label": "Kosten Achseln", "val": "CHF 700.– (beidseits)"}, {"label": "Ausfallzeit", "val": "Keine"}];
-  const dos = ["Injektionsareale in den ersten Stunden vorsichtig mit einem sauberen Tuch kühlen, um Schwellungen zu minimieren.", "Ausreichend stilles Wasser trinken (unterstützt die Feuchtigkeitsbindung von Hyaluron und den Lymphabfluss).", "Am Behandlungstag aufrechte Kopfhaltung bewahren und sanft auf dem Rücken schlafen.", "Täglich konsequenten medizinischen Sonnenschutz (SPF 50+) auftragen, um Pigmentierungen an Einstichstellen zu verhindern."];
-  const donts = ["48 Stunden kein schweisstreibender Sport, keine Sauna, kein Solarium oder Dampfbad.", "Die behandelten Areale in den ersten 24 Stunden nicht massieren, drücken oder reiben.", "24 Stunden vor und nach der Injektion auf Alkohol und blutverdünnende Schmerzmittel (z.B. Aspirin) verzichten.", "Keine invasiven kosmetischen Gesichtsbehandlungen oder Massagen in den ersten 14 Tagen nach der Injektion."];
+  const zones = [{"title": "Axilläre Hyperhidrose (Achseln)", "desc": "Übermässiges Schwitzen unter den Armen mit unangenehmen Schweissflecken auf Hemden oder Blusen."}, {"title": "Palmare Hyperhidrose (Hände)", "desc": "Ständig feuchte Hände, zum Beispiel bei geschäftlichen Meetings und beim Händeschütteln."}, {"title": "Plantare Hyperhidrose (Füsse)", "desc": "Übermässiger Fussschweiss, der mit Reizungen verbunden sein kann."}];
+  const steps = [{"title": "Persönliches Gespräch", "desc": "Sie schildern Ihre Beschwerden und wie sie Ihren Alltag beeinträchtigen."}, {"title": "Ärztliche Untersuchung", "desc": "Der Arzt erfasst Ihre medizinische Vorgeschichte und untersucht die betroffenen Stellen."}, {"title": "Individuelle Empfehlung", "desc": "Der Arzt bespricht mit Ihnen das weitere Vorgehen und beantwortet Ihre Fragen."}];
+  const faqs = [{"q": "Was ist Hyperhidrose?", "a": "Als Hyperhidrose bezeichnet man übermässiges Schwitzen. Es kann zum Beispiel an den Achseln, Händen oder Füssen auftreten."}, {"q": "Wann ist eine ärztliche Beratung sinnvoll?", "a": "Eine Beratung ist sinnvoll, wenn das Schwitzen Sie im Beruf oder im Privatleben belastet oder herkömmliche Deodorants nicht ausreichen."}, {"q": "Wie viel kostet das Beratungsgespräch?", "a": "Die Erstberatung kostet CHF 100.–."}, {"q": "Wie vereinbare ich einen Beratungstermin?", "a": "Sie können Ihren Termin online buchen oder telefonisch unter 044 244 09 90 vereinbaren."}];
+  const sidebarInfo = [{"label": "Standort", "val": "Seefeldstrasse 187, 8008 Zürich"}, {"label": "Arzt", "val": "Dipl. Arzt Awad Abuawad"}, {"label": "Beratungsdauer", "val": "ca. 30–45 Minuten"}, {"label": "Kosten Beratung", "val": "CHF 100.–"}, {"label": "Buchung", "val": "Online oder telefonisch"}];
 
   return (
     <>
@@ -156,10 +153,10 @@ export default function TreatmentPage() {
             <Link href="/behandlungen" className="back-nav">
               ← Alle Behandlungen
             </Link>
-            <div className="tagline">Schweissreduktion mit Botox</div>
-            <h1 className="page-h1">Hyperhidrose Behandlung in Zürich Seefeld</h1>
+            <div className="tagline">Hilfe bei übermässigem Schwitzen</div>
+            <h1 className="page-h1">Hyperhidrose: Ärztliche Beratung in Zürich Seefeld</h1>
             <p className="page-subtitle">
-              Zuverlässige, langanhaltende Hilfe gegen übermässiges Schwitzen der Achseln mit Botulinumtoxin an der Seefeldstrasse 187. Dipl. Arzt Awad Abuawad blockiert die Schweissdrüsenaktivität für 6 bis 12 Monate — für ein sicheres Lebensgefühl ohne Schweissflecken.
+              Leiden Sie unter übermässigem Schwitzen? Dipl. Arzt Awad Abuawad berät Sie persönlich und diskret an der Seefeldstrasse 187 in Zürich.
             </p>
             <div className="hero-badges">
               <span className="badge-pill">✓ Schweizer Fachkompetenz (FMH)</span>
@@ -177,7 +174,7 @@ export default function TreatmentPage() {
             </div>
           </div>
           <div className="hero-media">
-            <img src="/botox.jpeg" alt="Hyperhidrose Behandlung in Zürich Seefeld — MedEsthec Zürich" />
+            <img src="/beratung.webp" alt="Hyperhidrose: Ärztliche Beratung in Zürich Seefeld — MedEsthec Zürich" />
             <div className="media-badge">
               <strong>Dipl. Arzt Awad Abuawad</strong> · Seefeldstrasse 187, 8008 Zürich
             </div>
@@ -189,17 +186,17 @@ export default function TreatmentPage() {
       <div style={{ background: "var(--cream)" }}>
         <div className="layout-grid">
           <article className="main-article">
-            <h2>Was zeichnet die Behandlung bei MedEsthec in Zürich aus?</h2>
+            <h2>Was ist Hyperhidrose?</h2>
             <p className="lead-p">
-              Übermässiges Schwitzen (primäre Hyperhidrose) stellt für Betroffene eine enorme psychische und soziale Belastung im Alltag dar. Unangenehme Schweissflecken auf Hemden oder Blusen, nassgeschwitzte Hände bei Begrüssungen oder ständige Angst vor Schweissgeruch schränken die Lebensqualität im Beruf und Privatleben massiv ein. Herkömmliche Deodorants oder Antitranspirantien mit Aluminiumchlorid versagen in schweren Fällen oft oder führen zu brennenden Hautekzemen.
+              Übermässiges Schwitzen (primäre Hyperhidrose) stellt für Betroffene eine enorme psychische und soziale Belastung im Alltag dar. Unangenehme Schweissflecken auf Hemden oder Blusen, nassgeschwitzte Hände bei Begrüssungen oder ständige Angst vor Schweissgeruch schränken die Lebensqualität im Beruf und Privatleben massiv ein. Herkömmliche Deodorants reichen in schweren Fällen oft nicht aus.
             </p>
             <p className="prose-p">
-              In der Praxis MedEsthec in Zürich Seefeld behandeln wir Hyperhidrose mit der weltweit bewährten Goldstandard-Methode: **Botulinumtoxin Typ A**. Der Wirkstoff hemmt an den Nervenenden der Schweissdrüsen gezielt die Ausschüttung des Botenstoffs Acetylcholin. Ohne diesen Nervenimpuls stellen die Schweissdrüsen ihre Überproduktion schlagartig ein. Die Schweissbildung wird um bis zu 95 % reduziert, während die natürliche Wärmeregulation des restlichen Körpers vollständig unbeeinflusst bleibt.
+              In der Praxis MedEsthec in Zürich Seefeld nehmen wir uns Zeit für Ihr Anliegen. In einem vertraulichen Beratungsgespräch untersucht Sie Dipl. Arzt Awad Abuawad und bespricht mit Ihnen das weitere Vorgehen.
             </p>
 
-            <h2>Behandlungsareale bei Hyperhidrose</h2>
+            <h2>Formen der Hyperhidrose</h2>
             <p className="prose-p">
-              Jeder Mensch besitzt eine einzigartige Anatomie und individuelle Wünsche. In unserer Praxis an der Seefeldstrasse 187 stimmen wir jede Behandlung exakt auf Ihr Profil ab:
+              Übermässiges Schwitzen kann an verschiedenen Körperstellen auftreten:
             </p>
 
             <div className="zones-container">
@@ -207,14 +204,13 @@ export default function TreatmentPage() {
                 <div className="zone-item" key={idx}>
                   <h3>{z.title}</h3>
                   <p className="zone-desc">{z.desc}</p>
-                  <div className="zone-fee">{z.price}</div>
                 </div>
               ))}
             </div>
 
-            <h2>Behandlungsablauf bei MedEsthec Zürich</h2>
+            <h2>Ablauf der Beratung bei MedEsthec Zürich</h2>
             <p className="prose-p">
-              Transparenz, Sicherheit und Komfort stehen bei MedEsthec im Mittelpunkt. Ihr Behandlungspfad ist klar strukturiert:
+              Transparenz und Diskretion stehen bei MedEsthec im Mittelpunkt. Ihre Beratung ist klar strukturiert:
             </p>
 
             <div style={{ margin: "24px 0 36px" }}>
@@ -227,30 +223,6 @@ export default function TreatmentPage() {
                   </div>
                 </div>
               ))}
-            </div>
-
-            <h2>Vorbereitung & Verhaltensregeln nach der Behandlung</h2>
-            <p className="prose-p">
-              Für ein optimales, langanhaltendes Behandlungsergebnis und eine rasche, komplikationsfreie Regeneration bitten wir Sie, folgende ärztliche Verhaltensregeln zu beachten:
-            </p>
-
-            <div className="dos-donts">
-              <div className="dos-box">
-                <div className="box-title">Empfohlen (Do's)</div>
-                <ul className="box-list">
-                  {dos.map((item: string, idx: number) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="donts-box">
-                <div className="box-title">Zu vermeiden (Don'ts)</div>
-                <ul className="box-list">
-                  {donts.map((item: string, idx: number) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              </div>
             </div>
 
             {/* Doctor Card */}
@@ -292,7 +264,7 @@ export default function TreatmentPage() {
           <aside>
             <div className="sticky-side">
               <div className="side-card">
-                <div className="side-title">Behandlungsfakten</div>
+                <div className="side-title">Beratung auf einen Blick</div>
                 {sidebarInfo.map((item: any, idx: number) => (
                   <div className="data-row" key={idx}>
                     <span className="data-key">{item.label}</span>
@@ -302,7 +274,7 @@ export default function TreatmentPage() {
                 <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-side-book">
                   Termin online vereinbaren
                 </a>
-                <div className="side-note">Diskrete, persönliche Behandlung</div>
+                <div className="side-note">Diskrete, persönliche Beratung</div>
               </div>
 
               <div className="loc-box">

@@ -14,7 +14,7 @@ const teamMembers: TeamMember[] = [
     de: {
       role: "Praxisleitung & Allgemeinmedizin FMH",
       desc: "Als Praxisleiter verbindet Dipl. Arzt Awad Abuawad über 20 Jahre fundierte klinische Praxiserfahrung mit spezialisierter Expertise in der modernen ästhetischen Medizin. Er steht für höchste medizinische Behandlungsqualität, Schweizer Präzision und natürliche Ergebnisse ohne künstliche Übertreibung. Eidgenössisches Diplom und FMH-Anerkennung in der Schweiz.",
-      specialties: ["Allgemeinmedizin FMH", "Ästhetische Medizin", "Minimal-invasive Injektionen", "Botox & Hyaluron", "Endolifting Laser"],
+      specialties: ["Allgemeinmedizin FMH", "Ästhetische Medizin", "Minimal-invasive Injektionen", "Faltenbehandlung & Hyaluron", "Endolifting Laser"],
       cv: [
         { period: "Seit 2024", title: "Praxisleitung MedEsthec Zürich", sub: "Zentren für ästhetische Medizin in Zürich Seefeld & Altstetten" },
         { period: "Über 20 Jahre", title: "Ambulante medizinische Grundversorgung", sub: "Klinische Praxiserfahrung und Praxisverbund im Kanton Zürich" },
@@ -25,7 +25,7 @@ const teamMembers: TeamMember[] = [
     en: {
       role: "Practice Director & General Medicine FMH",
       desc: "As medical director, Dipl. Arzt Awad Abuawad combines over 20 years of clinical medical experience with specialized expertise in advanced aesthetic medicine. He stands for top Swiss medical treatment standards, natural outcomes, and patient-centered care. Federal medical diploma and FMH recognition in Switzerland.",
-      specialties: ["General Medicine FMH", "Aesthetic Medicine", "Minimally Invasive Injectables", "Botox & Hyaluron", "Endolifting Laser"],
+      specialties: ["General Medicine FMH", "Aesthetic Medicine", "Minimally Invasive Injectables", "Wrinkle Treatment & Hyaluron", "Endolifting Laser"],
       cv: [
         { period: "Since 2024", title: "Medical Director, MedEsthec Zurich", sub: "Aesthetic medicine centers in Zurich Seefeld & Altstetten" },
         { period: "Over 20 Years", title: "Outpatient Medical Care in Canton Zurich", sub: "Extensive clinical practice and medical network leadership" },

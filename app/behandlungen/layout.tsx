@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Alle Behandlungen — Ästhetische Medizin | MedEsthec",
-  description: "Alle ästhetischen Behandlungen bei MedEsthec Zürich: Botox, Hyaluron, PRP, Lipolyse & Endolifting. Minimal invasiv ohne OP. Jetzt Termin buchen.",
+  description: "Alle ästhetischen Behandlungen bei MedEsthec Zürich: Faltenbehandlung, Hyaluron, PRP, Lipolyse & Endolifting. Minimal invasiv ohne OP. Jetzt Termin buchen.",
   keywords: [
     "Ästhetische Behandlungen Zürich", "Medizinische Ästhetik Zürich", "Medical Aesthetics Zürich",
     "Ästhetik Zürich", "Medical Aesthetics", "Ästhetische Medizin", "Medizinische Kosmetik Zürich",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Alle Behandlungen — Ästhetische Medizin Zürich | MedEsthec",
-    description: "Botox, Hyaluron, PRP, Mesotherapie, Lipolyse, Endolifting & mehr. Preise & Details. MedEsthec Seefeld Zürich.",
+    description: "Faltenbehandlung, Hyaluron, PRP, Mesotherapie, Lipolyse, Endolifting & mehr. Preise & Details. MedEsthec Seefeld Zürich.",
     url: "https://www.med-esthec.ch/behandlungen",
   },
 };

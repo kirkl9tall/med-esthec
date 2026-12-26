@@ -9,7 +9,6 @@ const BOOKING_URL = "https://app.arzt-direkt.de/hausarztpraxis-zuerich/booking";
 const ALL_TREATMENTS = [
   { slug: "beratung", name: "Ärztliche Beratung" },
   { slug: "hyaluron", name: "Hyaluron / Filler" },
-  { slug: "botox", name: "Botox® Faltenbehandlung" },
   { slug: "endolifting", name: "Endolifting Laser" },
   { slug: "secretpro", name: "SecretPro RF & CO₂" },
   { slug: "sculptra", name: "Sculptra® Biostimulator" },

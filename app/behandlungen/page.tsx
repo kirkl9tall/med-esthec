@@ -12,9 +12,9 @@ const treatments = [
   { slug:"hyaluron", img:"/hyaluron.jpg",
     de:{ name:"Hyaluronsäure / Filler", cat:"Gesicht", price:"ab CHF 450.–", note:"Lippen CHF 450.–, Wangen ab CHF 750.–, Jawline ab CHF 800.–", desc:"Natürliche Volumenkorrektur für Lippen, Nasolabialfalten, Wangenaufbau, Jawline-Konturierung und Tränenfurche.", tags:["Gesicht"] },
     en:{ name:"Hyaluronic Acid / Filler", cat:"Face", price:"from CHF 450.–", note:"Lips CHF 450.–, cheeks from CHF 750.–, jawline from CHF 800.–", desc:"Natural volume correction for lips, nasolabial folds, cheek augmentation, jawline contouring and tear troughs.", tags:["Gesicht"] } },
-  { slug:"botox", img:"/botox.jpeg",
-    de:{ name:"Botulinumtoxin / Botox®", cat:"Gesicht", price:"ab CHF 250.–", note:"1 Zone CHF 250.–, 2 Zonen CHF 450.–, 3 Zonen CHF 550.–", desc:"Sanfte Glättung mimischer Falten: Zornesfalte, Stirn, Krähenfüsse. Auch Masseter, Hyperhidrose, Traptox.", tags:["Gesicht"] },
-    en:{ name:"Botulinum Toxin / Botox®", cat:"Face", price:"from CHF 250.–", note:"1 zone CHF 250.–, 2 zones CHF 450.–, 3 zones CHF 550.–", desc:"Gentle smoothing of expression lines: frown, forehead, crow's feet. Also masseter, hyperhidrosis, traptox.", tags:["Gesicht"] } },
+  { slug:"falten", img:"/beratung.webp",
+    de:{ name:"Faltenbehandlung", cat:"Gesicht", price:"Nach Beratung", note:"Individueller Behandlungsplan", desc:"Sanfte Faltenglättung ohne OP. Die passende Methode legen wir im ärztlichen Beratungsgespräch gemeinsam fest.", tags:["Gesicht"] },
+    en:{ name:"Wrinkle Treatment", cat:"Face", price:"After consultation", note:"Individual treatment plan", desc:"Gentle wrinkle treatment without surgery. We choose the right method together during your medical consultation.", tags:["Gesicht"] } },
   { slug:"endolifting", img:"/endolifting.webp",
     de:{ name:"Endolifting", cat:"Gesicht & Körper", price:"ab CHF 1'400.–", note:"Kleine Areale ab CHF 1'400.–, Full Face CHF 2'200.–", desc:"Minimal-invasives Laser-Verfahren zur Hautstraffung und Fettreduzierung ohne Narbenbildung. Doppelkinn, Hals, Gesicht.", tags:["Gesicht","Körper"] },
     en:{ name:"Endolifting", cat:"Face & Body", price:"from CHF 1'400.–", note:"Small areas from CHF 1'400.–, full face CHF 2'200.–", desc:"Minimally invasive laser treatment for skin tightening and fat reduction without scarring. Double chin, neck, face.", tags:["Gesicht","Körper"] } },
@@ -117,8 +117,8 @@ export default function BehandlungenPage() {
           </h2>
           <p style={{fontSize:15,color:"#555",lineHeight:1.75,maxWidth:850}}>
             {lang==="de"
-              ? "Entdecken Sie unser ganzheitliches Angebot an minimal-invasiven Behandlungen: von der Faltenbehandlung mit Botox und Hyaluron über innovative Laser-Hautstraffung (Endolifting) und PRP-Eigenbluttherapie bis hin zu gezielter Fettreduktion (Lipolyse) und medizinischer Dermakosmetik. Alle Behandlungen werden persönlich von Dipl. Arzt Awad Abuawad durchgeführt."
-              : "Explore our comprehensive range of minimally invasive treatments: from wrinkle smoothing with Botox and Hyaluron to advanced laser skin tightening (Endolifting), PRP autologous therapy, and targeted fat reduction (Lipolysis). All procedures conducted by Dipl. Arzt Awad Abuawad."}
+              ? "Entdecken Sie unser ganzheitliches Angebot an minimal-invasiven Behandlungen: von der Faltenbehandlung mit Hyaluron über innovative Laser-Hautstraffung (Endolifting) und PRP-Eigenbluttherapie bis hin zu gezielter Fettreduktion (Lipolyse) und medizinischer Dermakosmetik. Alle Behandlungen werden persönlich von Dipl. Arzt Awad Abuawad durchgeführt."
+              : "Explore our comprehensive range of minimally invasive treatments: from wrinkle treatment with Hyaluron to advanced laser skin tightening (Endolifting), PRP autologous therapy, and targeted fat reduction (Lipolysis). All procedures conducted by Dipl. Arzt Awad Abuawad."}
           </p>
         </div>
         <div className="grid-i">

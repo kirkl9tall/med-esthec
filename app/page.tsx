@@ -66,7 +66,7 @@ export default function Home() {
   const homeFaqs = [
     {
       q: "Welche ästhetischen Behandlungen bietet MedEsthec in Zürich Seefeld an?",
-      a: "Wir sind spezialisiert auf minimal-invasive Behandlungen ohne chirurgische Operation: Botox-Faltenunterspritzung (Zornesfalte, Stirn, Krähenfüsse), Masseter-Botox bei Zähneknirschen und Gesichtsverschlankung, Hyaluronsäure-Filler (Lippen aufspritzen, Wangenaufbau, Jawline), Endolifting Laser-Hautstraffung, PRP-Eigenbluttherapie (Vampir-Lifting & Alopezie), Lipolyse (Fett-weg-Spritze an Doppelkinn & Körper) sowie Mesotherapie, Biostimulatoren (Sculptra) und medizinische Laser-Haarentfernung.",
+      a: "Wir sind spezialisiert auf minimal-invasive Behandlungen ohne chirurgische Operation: Faltenbehandlung, Hyaluronsäure-Filler (Lippen aufspritzen, Wangenaufbau, Jawline), Endolifting Laser-Hautstraffung, PRP-Eigenbluttherapie (Vampir-Lifting & Alopezie), Lipolyse (Fett-weg-Spritze an Doppelkinn & Körper) sowie Mesotherapie, Biostimulatoren (Sculptra) und medizinische Laser-Haarentfernung.",
     },
     {
       q: "Wer führt die Behandlungen bei MedEsthec durch?",
@@ -74,15 +74,15 @@ export default function Home() {
     },
     {
       q: "Sind die Behandlungen mit Ausfallzeiten verbunden?",
-      a: "Nein. Unser Fokus liegt auf schonenden, nicht-invasiven «Lunchtime Treatments». Nach Injektionen mit Botox oder Hyaluronsäure sind Sie in der Regel sofort wieder voll gesellschaftsfähig. Bei intensiveren Verfahren wie dem subkutanen Endolifting oder der Fett-weg-Spritze klingt eine leichte Schwellung meist innerhalb von 1 bis 3 Tagen vollständig ab.",
+      a: "Nein. Unser Fokus liegt auf schonenden, nicht-invasiven «Lunchtime Treatments». Nach Injektionen mit Hyaluronsäure sind Sie in der Regel sofort wieder voll gesellschaftsfähig. Bei intensiveren Verfahren wie dem subkutanen Endolifting oder der Fett-weg-Spritze klingt eine leichte Schwellung meist innerhalb von 1 bis 3 Tagen vollständig ab.",
     },
     {
-      q: "Besteht bei Botox oder Hyaluron die Gefahr eines maskenhaften oder übertriebenen Aussehens?",
-      a: "Nein. Wir lehnen künstlich wirkende Überkorrekturen («Frozen Look» oder übertriebene Schlauchbootlippen) entschieden ab. Unser ärztlicher Leiter Dipl. Arzt Awad Abuawad praktiziert das moderne Konzept des «Baby-Botox» und des feindosierten Volumenaufbaus. Ziel ist es, Ihre natürliche Mimik zu bewahren und Ihr Gesicht erholt, frisch und vital wirken zu lassen.",
+      q: "Besteht bei Hyaluron die Gefahr eines übertriebenen Aussehens?",
+      a: "Nein. Wir lehnen künstlich wirkende Überkorrekturen wie übertriebene Schlauchbootlippen entschieden ab. Unser ärztlicher Leiter Dipl. Arzt Awad Abuawad praktiziert das moderne Konzept des feindosierten Volumenaufbaus. Ziel ist es, Ihr Gesicht erholt, frisch und vital wirken zu lassen.",
     },
     {
       q: "Wie lange halten die Resultate der verschiedenen Behandlungen an?",
-      a: "Botox hält typischerweise 4 bis 6 Monate an. Hyaluronsäure-Filler im Lippenbereich halten 6 bis 9 Monate, im Bereich der Wangen und Jawline 12 bis 18 Monate. Die Ergebnisse einer Laser-Hautstraffung mit Endolifting oder einer Kollagenstimulation mit Sculptra bleiben in der Regel 2 bis 3 Jahre stabil.",
+      a: "Hyaluronsäure-Filler im Lippenbereich halten 6 bis 9 Monate, im Bereich der Wangen und Jawline 12 bis 18 Monate. Die Ergebnisse einer Laser-Hautstraffung mit Endolifting oder einer Kollagenstimulation mit Sculptra bleiben in der Regel 2 bis 3 Jahre stabil.",
     },
     {
       q: "Wo befindet sich die Praxis und gibt es Parkplätze?",
@@ -90,7 +90,7 @@ export default function Home() {
     },
     {
       q: "Was kosten die beliebtesten Behandlungen bei MedEsthec?",
-      a: "Wir legen Wert auf absolute Preistransparenz: Botox beginnt ab CHF 250.– (1 Zone), 2 Zonen kosten CHF 450.–, 3 Zonen CHF 550.–. Lippenunterspritzung mit Hyaluron ab CHF 450.–. Fett-weg-Spritze ab CHF 300.–. PRP Eigenbluttherapie ab CHF 350.–. Endolifting Laserstraffung ab CHF 1'400.–. Alle Preise verstehen sich inklusive ärztlicher Voruntersuchung und Nachkontrolle.",
+      a: "Wir legen Wert auf absolute Preistransparenz: Lippenunterspritzung mit Hyaluron ab CHF 450.–. Fett-weg-Spritze ab CHF 300.–. PRP Eigenbluttherapie ab CHF 350.–. Endolifting Laserstraffung ab CHF 1'400.–. Alle Preise verstehen sich inklusive ärztlicher Voruntersuchung und Nachkontrolle.",
     },
     {
       q: "Wie vereinbare ich einen Termin bei MedEsthec?",
@@ -102,18 +102,18 @@ export default function Home() {
     de: {
       heroTag: "Ästhetische Medizin · Zürich Seefeld",
       heroTitle1: "Ästhetische Medizin", heroTitle2: "in", heroTitle3: "Zürich Seefeld",
-      heroSub: "Ihre Praxis für minimal-invasive Behandlungen: Botox, Hyaluron, PRP, Endolifting & Fett-weg-Spritze an der Seefeldstrasse 187. Natürliche Ergebnisse ohne OP — ärztlich geleitet von Dipl. Arzt Awad Abuawad.",
+      heroSub: "Ihre Praxis für minimal-invasive Behandlungen: Faltenbehandlung, Hyaluron, PRP, Endolifting & Fett-weg-Spritze an der Seefeldstrasse 187. Natürliche Ergebnisse ohne OP — ärztlich geleitet von Dipl. Arzt Awad Abuawad.",
       heroBtn: "Termin online buchen", heroBtn2: "Alle Behandlungen",
       badge1: "4.9 ★★★★★", badge1sub: "Patientenbewertungen",
       stat1: "15+", stat1l: "Jahre Erfahrung", stat2: "20+", stat2l: "Behandlungen", stat3: "2", stat3l: "Standorte ZH",
       aboutTag: "Über MedEsthec",
       aboutTitle: "Massgeschneiderte\nÄsthetik für Ihre\nnatürliche Ausstrahlung",
-      aboutText: "Herzlich willkommen bei MedEsthec Zürich. Unter der ärztlichen Leitung von Dipl. Arzt Awad Abuawad (Allgemeinmedizin FMH) bieten wir Ihnen im Herzen des Zürcher Seefelds ein breites Spektrum an modernen, wissenschaftlich fundierten Behandlungen. Wir verzichten bewusst auf radikale chirurgische Eingriffe und setzen stattdessen auf feindosierte Präzision («Baby-Botox», typgerechter Hyaluronaufbau, Endolift-Laserstraffung). Unser Ziel ist kein künstlicher «Maskeneffekt», sondern ein erholtes, frisches und vitales Erscheinungsbild.",
+      aboutText: "Herzlich willkommen bei MedEsthec Zürich. Unter der ärztlichen Leitung von Dipl. Arzt Awad Abuawad (Allgemeinmedizin FMH) bieten wir Ihnen im Herzen des Zürcher Seefelds ein breites Spektrum an modernen, wissenschaftlich fundierten Behandlungen. Wir verzichten bewusst auf radikale chirurgische Eingriffe und setzen stattdessen auf feindosierte Präzision (typgerechter Hyaluronaufbau, Endolift-Laserstraffung). Unser Ziel ist ein erholtes, frisches und vitales Erscheinungsbild.",
       aboutDoc: "Dipl. Arzt Awad Abuawad", aboutDocRole: "Praxisleitung & Allgemeinmedizin FMH",
       treatTag: "Behandlungsspektrum",
       treatTitle: "Evidenzbasierte Verfahren\nfür Gesicht & Körper",
       treatments: [
-        { slug: "botox",          name: "Botox Behandlung Zürich",          desc: "Falten sanft glätten: Zornesfalte, Stirn, Krähenfüsse & Masseter ab CHF 250.–.", img: "/botox.jpeg", featured: true },
+        { slug: "falten",         name: "Faltenbehandlung Zürich",          desc: "Sanfte Faltenglättung ohne OP, individuell nach ärztlicher Beratung.", img: "/beratung.webp" },
         { slug: "hyaluron",       name: "Hyaluronsäure & Filler",          desc: "Natürliche Lippenunterspritzung, Wangenaufbau & Jawline ab CHF 450.–.", img: "/hyaluron.jpg" },
         { slug: "endolifting",    name: "Endolifting Laserstraffung",      desc: "Subkutane Hautstraffung von Doppelkinn & Hals ohne Skalpell ab CHF 1'400.–.", img: "/endolifting.webp" },
         { slug: "prp",            name: "PRP Vampir-Lifting",               desc: "100% biologische Eigenbluttherapie gegen Haarausfall & für Glow ab CHF 350.–.", img: "/prp-before-after.webp" },
@@ -128,7 +128,7 @@ export default function Home() {
       whyTag: "Warum MedEsthec",
       whyTitle: "Ihr Weg zu\nnatürlicher Frische",
       whyItems: [
-        { icon: "leaf",   title: "Natürliche Frische",   desc: "Subtile, typgerechte Resultate ohne Maskeneffekt oder Überkorrektur." },
+        { icon: "leaf",   title: "Natürliche Frische",   desc: "Subtile, typgerechte Resultate ohne Überkorrektur." },
         { icon: "tech",   title: "Modernste Technik",    desc: "Zertifizierte Schweizer Laser- und Injektionssysteme neuester Generation." },
         { icon: "doctor", title: "Ärztliche Betreuung",  desc: "Durchführung persönlich durch Dipl. Arzt Awad Abuawad (FMH)." },
         { icon: "heart",  title: "Zentrale Standorte",   desc: "Praxis Seefeld (Kreis 8) & Altstetten (Kreis 9) mit bester ÖV-Anbindung." },
@@ -139,18 +139,18 @@ export default function Home() {
     en: {
       heroTag: "Aesthetic Medicine · Zurich Seefeld",
       heroTitle1: "Aesthetic Medicine", heroTitle2: "in", heroTitle3: "Zurich Seefeld",
-      heroSub: "Your clinic for minimally invasive treatments: Botox, Hyaluron, PRP, Endolifting & Lipolysis at Seefeldstrasse 187. Natural results without surgery — led by Dipl. Arzt Awad Abuawad.",
+      heroSub: "Your clinic for minimally invasive treatments: wrinkle treatment, Hyaluron, PRP, Endolifting & Lipolysis at Seefeldstrasse 187. Natural results without surgery — led by Dipl. Arzt Awad Abuawad.",
       heroBtn: "Book appointment", heroBtn2: "All Treatments",
       badge1: "4.9 ★★★★★", badge1sub: "Patient reviews",
       stat1: "15+", stat1l: "Years Experience", stat2: "20+", stat2l: "Treatments", stat3: "2", stat3l: "Zurich Clinics",
       aboutTag: "About MedEsthec",
       aboutTitle: "Tailored aesthetics\nfor your natural\nconfidence",
-      aboutText: "Welcome to MedEsthec Zurich. Under the medical direction of Dipl. Arzt Awad Abuawad (General Medicine FMH), we offer evidence-based, minimally invasive facial treatments in Zurich Seefeld. We prioritize precision micro-dosing and harmonious volume over radical surgical alterations, keeping your expressions alive, relaxed and fresh.",
+      aboutText: "Welcome to MedEsthec Zurich. Under the medical direction of Dipl. Arzt Awad Abuawad (General Medicine FMH), we offer evidence-based, minimally invasive facial treatments in Zurich Seefeld. We prioritize precision and harmonious volume over radical surgical alterations, for a fresh and natural look.",
       aboutDoc: "Dipl. Arzt Awad Abuawad", aboutDocRole: "Practice Director & General Medicine FMH",
       treatTag: "Our Treatments",
       treatTitle: "Evidence-based solutions\nfor face and body",
       treatments: [
-        { slug: "botox",          name: "Botox Treatment Zurich",          desc: "Frown lines, forehead & masseter slimming from CHF 250.–.", img: "/botox.jpeg", featured: true },
+        { slug: "falten",         name: "Wrinkle Treatment Zurich",         desc: "Gentle wrinkle treatment without surgery, tailored to you after a medical consultation.", img: "/beratung.webp" },
         { slug: "hyaluron",       name: "Hyaluronic Acid & Fillers",       desc: "Natural lip enhancement, cheeks & jawline from CHF 450.–.", img: "/hyaluron.jpg" },
         { slug: "endolifting",    name: "Endolifting Laser",               desc: "Subdermal skin tightening without surgery from CHF 1'400.–.", img: "/endolifting.webp" },
         { slug: "prp",            name: "PRP Vampire Facelift",            desc: "Autologous plasma for hair loss & glow from CHF 350.–.", img: "/prp-before-after.webp" },
@@ -165,7 +165,7 @@ export default function Home() {
       whyTag: "Why MedEsthec",
       whyTitle: "Your trusted\naesthetic clinic",
       whyItems: [
-        { icon: "leaf",   title: "Natural Results",    desc: "Subtle enhancements preserving your unique expressions without frozen look." },
+        { icon: "leaf",   title: "Natural Results",    desc: "Subtle enhancements that preserve your natural look." },
         { icon: "tech",   title: "Latest Technology",  desc: "Certified Swiss medical equipment and top-tier aesthetic devices." },
         { icon: "doctor", title: "Medical Doctor Care", desc: "Consultations and procedures conducted by Dipl. Arzt Awad Abuawad." },
         { icon: "heart",  title: "Central Locations",  desc: "Clinics in Zurich Seefeld (Kreis 8) & Altstetten (Kreis 9)." },
@@ -268,10 +268,10 @@ export default function Home() {
         <div className="marquee-wrap" aria-hidden="true">
           <div className="marquee-track">
             <span className="marquee-item">
-              MEDESTHEC ✦ ÄSTHETISCHE MEDIZIN ✦ BOTOX ZÜRICH ✦ HYALURON SEEFELD ✦ ENDOLIFTING ✦ PRP ✦
+              MEDESTHEC ✦ ÄSTHETISCHE MEDIZIN ✦ FALTENBEHANDLUNG ZÜRICH ✦ HYALURON SEEFELD ✦ ENDOLIFTING ✦ PRP ✦
             </span>
             <span className="marquee-item">
-              MEDESTHEC ✦ ÄSTHETISCHE MEDIZIN ✦ BOTOX ZÜRICH ✦ HYALURON SEEFELD ✦ ENDOLIFTING ✦ PRP ✦
+              MEDESTHEC ✦ ÄSTHETISCHE MEDIZIN ✦ FALTENBEHANDLUNG ZÜRICH ✦ HYALURON SEEFELD ✦ ENDOLIFTING ✦ PRP ✦
             </span>
           </div>
         </div>
@@ -356,7 +356,7 @@ export default function Home() {
               </div>
               <div>
                 <p style={{ fontSize: 15, lineHeight: 1.85, color: "#4a4a4a", marginBottom: 20 }}>
-                  Mit hochreinen Muskelentspannern (Botulinumtoxin Typ A), biokompatiblen Hyaluronsäure-Fillern, körpereigenen Thrombozyten-Wachstumsfaktoren (PRP-Vampir-Lifting) sowie hochmodernen apparativen Technologien wie dem subdermalen <strong>Endolifting-Laser</strong> und dem <strong>SecretPro RF-Microneedling</strong> erreichen wir Straffungseffekte, die vor wenigen Jahren nur chirurgisch denkbar waren.
+                  Mit biokompatiblen Hyaluronsäure-Fillern, körpereigenen Thrombozyten-Wachstumsfaktoren (PRP-Vampir-Lifting) sowie hochmodernen apparativen Technologien wie dem subdermalen <strong>Endolifting-Laser</strong> und dem <strong>SecretPro RF-Microneedling</strong> erreichen wir Straffungseffekte, die vor wenigen Jahren nur chirurgisch denkbar waren.
                 </p>
                 <p style={{ fontSize: 15, lineHeight: 1.85, color: "#4a4a4a", marginBottom: 20 }}>
                   Die Vorteile für unsere Patientinnen und Patienten sind immens: Nahezu schmerzfreie Durchführung unter topischer Betäubung, millimetergenaue Dosierung auf Zehntel-Milliliter, sofortige oder rasche Gesellschaftsfähigkeit («Lunchtime Treatments») und vollkommene Sicherheit durch die exklusive Verwendung von bei Swissmedic zugelassenen Premium-Präparaten.
@@ -375,12 +375,12 @@ export default function Home() {
               </h3>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 }}>
                 <div style={{ background: "var(--cream)", padding: 28, borderRadius: 4, border: "1px solid var(--border)" }}>
-                  <div style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--rosedark)", fontWeight: 600, marginBottom: 8 }}>Säule 1 · Mimikentspannung</div>
-                  <h4 style={{ fontFamily: "var(--font-dm-serif, serif)", fontSize: 20, color: "var(--sage2)", marginBottom: 12 }}>Botox & Neurotoxine</h4>
+                  <div style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--rosedark)", fontWeight: 600, marginBottom: 8 }}>Säule 1 · Faltenglättung</div>
+                  <h4 style={{ fontFamily: "var(--font-dm-serif, serif)", fontSize: 20, color: "var(--sage2)", marginBottom: 12 }}>Faltenbehandlung</h4>
                   <p style={{ fontSize: 13, color: "#555", lineHeight: 1.7, marginBottom: 14 }}>
-                    Gezielte Entspannung überaktiver mimischer Gesichtsmuskeln. Glättet Zornesfalten (Glabella), Stirnfalten und Krähenfüsse, ohne das Gesicht einzufrieren. Ermöglicht zudem Facial Slimming am Masseter und effektive Hyperhidrose-Therapie.
+                    Sanfte Faltenglättung ohne OP. Im ärztlichen Beratungsgespräch legen wir gemeinsam fest, welche Methode zu Ihrer Haut und Ihren Wünschen passt.
                   </p>
-                  <Link href="/behandlungen/botox" style={{ fontSize: 12, color: "var(--rosedark)", fontWeight: 600, textTransform: "uppercase" }}>Botox entdecken →</Link>
+                  <Link href="/behandlungen/falten" style={{ fontSize: 12, color: "var(--rosedark)", fontWeight: 600, textTransform: "uppercase" }}>Faltenbehandlung entdecken →</Link>
                 </div>
 
                 <div style={{ background: "var(--cream)", padding: 28, borderRadius: 4, border: "1px solid var(--border)" }}>

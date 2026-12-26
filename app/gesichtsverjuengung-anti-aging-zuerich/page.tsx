@@ -17,11 +17,11 @@ export default function GesichtsverjuengungPage() {
     },
     {
       q: "Welche Methoden eignen sich zur Behandlung feiner Falten?",
-      a: "Feine Knitterfältchen und Trockenheitsfalten sprechen besonders gut auf Skinbooster (Tiefenhydratation), PRP-Eigenbluttherapie, Radiofrequenz-Microneedling (SecretPro) oder therapeutische ZO® Skin Health Protokolle an. Mimikfalten werden primär mit Botox® entspannt.",
+      a: "Feine Knitterfältchen und Trockenheitsfalten sprechen besonders gut auf Skinbooster (Tiefenhydratation), PRP-Eigenbluttherapie, Radiofrequenz-Microneedling (SecretPro) oder therapeutische ZO® Skin Health Protokolle an.",
     },
     {
       q: "Wie lange halten die Resultate an?",
-      a: "Je nach Verfahren: Botulinumtoxin wirkt ca. 3–6 Monate, Hyaluron und Skinbooster 6–12 Monate, während apparative Kollagenstimulatoren (Endolift, Sculptra, SecretPro) die Gewebestruktur für 12 bis 24 Monate verbessern können.",
+      a: "Je nach Verfahren: Hyaluron und Skinbooster halten 6–12 Monate, während apparative Kollagenstimulatoren (Endolift, Sculptra, SecretPro) die Gewebestruktur für 12 bis 24 Monate verbessern können.",
     },
     {
       q: "An welchen Standorten wird die Behandlung angeboten?",
@@ -30,10 +30,6 @@ export default function GesichtsverjuengungPage() {
   ];
 
   const procedures = [
-    {
-      title: "Botulinumtoxin (Botox®)",
-      desc: "Präzise Entspannung überaktiver mimischer Gesichtsmuskeln. Glättet Zornesfalte, Stirnfalten und Krähenfüsse, ohne die natürliche Mimik zu beeinträchtigen.",
-    },
     {
       title: "Hyaluronsäure-Filler",
       desc: "Gezielter Volumenaufbau bei altersbedingtem Gewebeverlust in Wangen, Schläfen und Nasolabialfalten sowie natürliche Konturierung der Lippen und Jawline.",

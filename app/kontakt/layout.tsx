@@ -3,13 +3,13 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Kontakt & Standorte in Zürich | MedEsthec Seefeld",
   description:
-    "Kontaktieren Sie MedEsthec Zürich an der Seefeldstrasse 187 & Badenerstrasse 621. Botox, Hyaluron & Laser-Behandlungen. Jetzt Termin buchen.",
+    "Kontaktieren Sie MedEsthec Zürich an der Seefeldstrasse 187 & Badenerstrasse 621. Faltenbehandlung, Hyaluron & Laser-Behandlungen. Jetzt Termin buchen.",
   keywords: [
     "MedEsthec Kontakt",
     "MedEsthec Zürich Seefeld",
     "MedEsthec Altstetten",
     "Termin buchen Ästhetische Medizin Zürich",
-    "Botox Zürich Termin",
+    "Faltenbehandlung Zürich Termin",
     "Dr Awad Abuawad Kontakt",
     "Seefeldstrasse 187 Zürich",
     "Badenerstrasse 621 Zürich",
@@ -44,7 +44,7 @@ export default function KontaktLayout({
     "email": "info@med-esthec.ch",
     "medicalSpecialty": "Dermatology",
     "availableService": [
-      { "@type": "MedicalProcedure", "name": "Botox Behandlung Zürich" },
+      { "@type": "MedicalProcedure", "name": "Faltenbehandlung Zürich" },
       { "@type": "MedicalProcedure", "name": "Hyaluron Filler Zürich" },
       { "@type": "MedicalProcedure", "name": "Endolifting Zürich" },
       { "@type": "MedicalProcedure", "name": "Laser Haarentfernung Zürich" },

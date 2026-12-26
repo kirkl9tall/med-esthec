@@ -259,8 +259,8 @@ export default function NavBar({ lang, setLang }: NavBarProps) {
                 </Link>
                 {item.href === "/behandlungen" && (
                   <div className="nav-dropdown">
-                    <Link href="/behandlungen/botox" className="nav-dropdown-link">
-                      {lang === "de" ? "Faltenbehandlung (Botulinum)" : "Wrinkle Smoothing (Botulinum)"}
+                    <Link href="/behandlungen/falten" className="nav-dropdown-link">
+                      {lang === "de" ? "Faltenbehandlung" : "Wrinkle Treatment"}
                     </Link>
                   </div>
                 )}
@@ -317,8 +317,8 @@ export default function NavBar({ lang, setLang }: NavBarProps) {
               {item.label}
             </Link>
             {item.href === "/behandlungen" && (
-              <Link href="/behandlungen/botox" className="mob-subitem">
-                ↳ {lang === "de" ? "Faltenbehandlung (Botulinum)" : "Wrinkle Smoothing (Botulinum)"}
+              <Link href="/behandlungen/falten" className="mob-subitem">
+                ↳ {lang === "de" ? "Faltenbehandlung" : "Wrinkle Treatment"}
               </Link>
             )}
           </div>
