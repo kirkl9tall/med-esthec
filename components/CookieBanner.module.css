@@ -10,5 +10,6 @@
 .banner p a { color: var(--c-rose); font-weight: 600; text-decoration: underline; }
 /* Only a starting point for the keyboard; the controls inside show their own focus ring */
 .banner:focus { outline: none; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-@media (max-width: 560px) { .actions > * { width: 100%; } }
+/* Both choices look the same and have the same size. */
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+@media (max-width: 560px) { .actions { grid-template-columns: 1fr; } }

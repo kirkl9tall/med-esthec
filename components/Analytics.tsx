@@ -21,7 +21,8 @@ export default function Analytics() {
   useEffect(() => {
     // Google's own off switch: a script that is already loaded sends nothing more.
     Object.assign(window, { [`ga-disable-${GA_ID}`]: consent !== "accepted" });
-    if (consent === "declined") deleteAnalyticsCookies();
+    // Also removes cookies from the time when Analytics loaded without asking.
+    if (consent === "declined" || consent === null) deleteAnalyticsCookies();
   }, [consent]);
 
   if (consent !== "accepted") return null;

@@ -45,12 +45,16 @@ export function useLang(): [Lang, (lang: Lang) => void] {
 }
 
 export type Consent = "accepted" | "declined";
-export const setConsent = (choice: Consent) => consent.write(choice);
+/* The first cookie window stored "accepted" but did not name Google Analytics.
+   That value no longer counts, so those visitors are asked again. */
+const ACCEPTED = "accepted-analytics";
+export const setConsent = (choice: Consent) => consent.write(choice === "accepted" ? ACCEPTED : choice);
 
 /** "pending" while the page loads, null when the visitor has not chosen yet. */
 export function useConsent(): Consent | "pending" | null {
   const value = consent.useValue("pending");
-  return value === "accepted" || value === "declined" || value === "pending" ? value : null;
+  if (value === ACCEPTED) return "accepted";
+  return value === "declined" || value === "pending" ? value : null;
 }
 
 const OPEN_COOKIE_SETTINGS = "open-cookie-settings";
