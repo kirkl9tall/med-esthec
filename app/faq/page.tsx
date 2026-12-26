@@ -166,15 +166,15 @@ const faqCategories = {
   en: [
     {
       title: "Treatments & Methods: Botox, Hyaluron, Endolifting & PRP",
-      indices: [2, 4, 6, 9, 10, 12, 13]
+      indices: [2, 4, 6, 9, 10]
     },
     {
       title: "Pricing, Costs & Duration",
-      indices: [1, 3, 5, 11]
+      indices: [1, 3, 5]
     },
     {
       title: "Locations, Appointments & Safety in Zurich",
-      indices: [0, 7, 8, 14]
+      indices: [0, 7, 8, 11]
     }
   ]
 };
