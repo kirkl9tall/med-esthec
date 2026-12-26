@@ -10,10 +10,6 @@ const faqs = {
       a: "Termine können Sie ganz bequem online vereinbaren. Die Praxis ist telefonisch unter 044 244 09 90 erreichbar — Mittwochs und Freitags 14–18 Uhr und Samstags 10–13 & 14–18 Uhr.",
     },
     {
-      q: "Wie viel kostet Botox in Zürich bei MedEsthec?",
-      a: "Botox Behandlungen beginnen ab CHF 250.– für 1 Zone (Zornesfalte), CHF 450.– für 2 Zonen und CHF 550.– für 3 Zonen (Zornesfalte + Stirn + Krähenfüsse). Masseter Botox CHF 500.–, Hyperhidrose Achseln CHF 700.–.",
-    },
-    {
       q: "Was ist Endolifting und was kostet es in der Schweiz?",
       a: "Endolifting (auch Endolift) ist ein minimal-invasives Laserverfahren zur Hautstraffung und Fettreduktion — ohne OP, ohne Narkose, ohne Narben. Bei MedEsthec Zürich: ab CHF 1'400.– für kleine Areale (z.B. Doppelkinn), Full Face CHF 2'200.–.",
     },
@@ -28,10 +24,6 @@ const faqs = {
     {
       q: "Was kostet Mesotherapie in Zürich?",
       a: "Mesotherapie kostet bei MedEsthec Zürich CHF 300.– pro Sitzung. Eine 3er-Kur ist für CHF 800.– erhältlich. Für optimale Ergebnisse werden 3–4 Sitzungen empfohlen.",
-    },
-    {
-      q: "Kann Botox gegen übermässiges Schwitzen (Hyperhidrose) helfen?",
-      a: "Ja! Botulinumtoxin ist eine sehr wirksame Behandlung gegen Hyperhidrose (übermässiges Schwitzen) der Achseln. Die Wirkung hält 6–12 Monate an. Kosten bei MedEsthec: CHF 700.–.",
     },
     {
       q: "Wo befindet sich die MedEsthec Praxis in Zürich?",
@@ -51,11 +43,11 @@ const faqs = {
     },
     {
       q: "Wie lange dauern die Behandlungen bei MedEsthec?",
-      a: "Die Dauer variiert: Botox ca. 15–30 Minuten, Hyaluron 30–60 Minuten, PRP 45–60 Minuten, Endolifting 60–120 Minuten. Die meisten Behandlungen sind auch in der Mittagspause möglich — keine Ausfallzeit.",
+      a: "Die Dauer variiert: Hyaluron 30–60 Minuten, PRP 45–60 Minuten, Endolifting 60–120 Minuten. Die meisten Behandlungen sind auch in der Mittagspause möglich — keine Ausfallzeit.",
     },
     {
       q: "Wie lange halten die Ergebnisse an?",
-      a: "Botox hält ca. 4–6 Monate, Hyaluronsäure-Filler 6–18 Monate, PRP-Ergebnisse können dauerhaft sein, Endolifting 12–18 Monate. Im Beratungsgespräch erläutern wir die spezifischen Ergebnisse.",
+      a: "Hyaluronsäure-Filler halten 6–18 Monate, PRP-Ergebnisse können dauerhaft sein, Endolifting 12–18 Monate. Im Beratungsgespräch erläutern wir die spezifischen Ergebnisse.",
     },
     {
       q: "Was sind Biostimulatoren und was bietet MedEsthec an?",
@@ -70,10 +62,6 @@ const faqs = {
     {
       q: "Do I need an appointment to get information about treatments?",
       a: "Appointments can be made conveniently online. The practice is reachable by phone at 044 244 09 90 — Wednesdays and Fridays 2–6 PM and Saturdays 10–1 & 2–6 PM.",
-    },
-    {
-      q: "How much does Botox cost in Zurich at MedEsthec?",
-      a: "Botox treatments at MedEsthec Zurich start from CHF 250.– for 1 zone (frown lines), CHF 450.– for 2 zones, and CHF 550.– for 3 zones. Masseter Botox CHF 500.–, hyperhidrosis underarms CHF 700.–.",
     },
     {
       q: "What is Endolifting and how much does it cost in Switzerland?",
@@ -92,10 +80,6 @@ const faqs = {
       a: "Mesotherapy at MedEsthec Zurich costs CHF 300.– per session. A 3-session course is available for CHF 800.–. Typically 3–4 sessions are recommended for optimal results.",
     },
     {
-      q: "Can Botox help against excessive sweating (hyperhidrosis)?",
-      a: "Yes! Botulinum toxin is a very effective treatment for hyperhidrosis (excessive sweating) of the underarms. The effect lasts 6–12 months. Cost at MedEsthec: CHF 700.–.",
-    },
-    {
       q: "Where is the MedEsthec practice in Zurich?",
       a: "MedEsthec is located at Seefeldstrasse 187, 8008 Zurich (Zurich Seefeld). Opening hours: Wed & Fri 2–6 PM, Sat 10–1 & 2–6 PM. Phone: 044 244 09 90.",
     },
@@ -109,7 +93,7 @@ const faqs = {
     },
     {
       q: "How long do the results last?",
-      a: "Botox lasts approx. 4–6 months, hyaluronic acid 6–18 months, PRP results can be permanent, Endolifting 12–18 months. We explain specifics during consultation.",
+      a: "Hyaluronic acid lasts 6–18 months, PRP results can be permanent, Endolifting 12–18 months. We explain specifics during consultation.",
     },
     {
       q: "Who are the doctors at MedEsthec Zurich?",
@@ -151,30 +135,30 @@ function AccordionItem({ q, a, id }: { q: string; a: string; id: number }) {
 const faqCategories = {
   de: [
     {
-      title: "Behandlungen & Methoden: Botox, Hyaluron, Endolifting & PRP",
-      indices: [2, 4, 6, 9, 10, 12, 13]
+      title: "Behandlungen & Methoden: Hyaluron, Endolifting & PRP",
+      indices: [1, 3, 7, 8, 10, 11]
     },
     {
       title: "Preise, Kosten & Behandlungsdauer",
-      indices: [1, 3, 5, 11]
+      indices: [2, 4, 9]
     },
     {
       title: "Standorte Zürich Seefeld & Altstetten, Termine & Sicherheit",
-      indices: [0, 7, 8, 14]
+      indices: [0, 5, 6, 12]
     }
   ],
   en: [
     {
-      title: "Treatments & Methods: Botox, Hyaluron, Endolifting & PRP",
-      indices: [2, 4, 6, 9, 10, 12, 13]
+      title: "Treatments & Methods: Hyaluron, Endolifting & PRP",
+      indices: [1, 3, 7, 8]
     },
     {
       title: "Pricing, Costs & Duration",
-      indices: [1, 3, 5, 11]
+      indices: [2, 4]
     },
     {
       title: "Locations, Appointments & Safety in Zurich",
-      indices: [0, 7, 8, 14]
+      indices: [0, 5, 6, 9]
     }
   ]
 };

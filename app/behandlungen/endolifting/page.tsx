@@ -9,7 +9,6 @@ const BOOKING_URL = "https://app.arzt-direkt.de/hausarztpraxis-zuerich/booking";
 const ALL_TREATMENTS = [
   { slug: "beratung", name: { de: "Beratungsgespräch", en: "Consultation" } },
   { slug: "hyaluron", name: { de: "Hyaluronsäure / Filler", en: "Hyaluronic Acid / Filler" } },
-  { slug: "botox", name: { de: "Botulinumtoxin / Botox®", en: "Botulinum Toxin / Botox®" } },
   { slug: "endolifting", name: { de: "Endolifting", en: "Endolifting" } },
   { slug: "secretpro", name: { de: "SecretPro — RF-Microneedling & CO₂", en: "SecretPro — RF-Microneedling & CO₂" } },
   { slug: "sculptra", name: { de: "Sculptra® / Biostimulatoren", en: "Sculptra® / Biostimulators" } },

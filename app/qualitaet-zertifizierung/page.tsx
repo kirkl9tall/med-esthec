@@ -31,7 +31,6 @@ export default function QualitaetZertifizierungPage() {
     ],
     "knowsAbout": [
       "Swissmedic zugelassene Originalpräparate",
-      "Botulinumtoxin Typ A (Botox)",
       "Hyaluronsäure-Dermal-Filler",
       "PRP Eigenbluttherapie (Platelet-Rich Plasma)",
       "Medizinalberufegesetz (MedBG)",
@@ -198,8 +197,8 @@ export default function QualitaetZertifizierungPage() {
             </h2>
             <p className="pillar-desc">
               {lang === "de"
-                ? "Bei MedEsthec werden sämtliche Injektions- und Hightech-Behandlungen (Botox, Hyaluron, PRP, Endolifting) ausschliesslich von qualifizierten, in der Schweiz approbierten Ärzten durchgeführt – niemals von Assistenzpersonal oder Kosmetikerinnen."
-                : "At MedEsthec, all injectable and advanced procedures (Botox, Hyaluronic fillers, PRP, Endolifting) are conducted exclusively by licensed Swiss medical doctors – never by non-physician staff or beauticians."}
+                ? "Bei MedEsthec werden sämtliche Injektions- und Hightech-Behandlungen (Hyaluron, PRP, Endolifting) ausschliesslich von qualifizierten, in der Schweiz approbierten Ärzten durchgeführt – niemals von Assistenzpersonal oder Kosmetikerinnen."
+                : "At MedEsthec, all injectable and advanced procedures (Hyaluronic fillers, PRP, Endolifting) are conducted exclusively by licensed Swiss medical doctors – never by non-physician staff or beauticians."}
             </p>
             <div className="pillar-tags">
               <span className="pillar-tag">MedBG konform</span>
@@ -234,8 +233,8 @@ export default function QualitaetZertifizierungPage() {
             </h2>
             <p className="pillar-desc">
               {lang === "de"
-                ? "Wir verwenden ausschliesslich klinisch geprüfte Originalpräparate weltweit führender Pharmahersteller (Allergan Botox®, Galderma Restylane®, Merz Belotero®, Profhilo®). Jede Ampulle verfügt über eine transparente Chargen-Rückverfolgbarkeit."
-                : "We exclusively utilize clinically proven, original preparations from globally recognized pharmaceutical leaders (Allergan Botox®, Galderma Restylane®, Merz Belotero®, Profhilo®). Complete batch traceability is guaranteed."}
+                ? "Wir verwenden ausschliesslich klinisch geprüfte Originalpräparate weltweit führender Pharmahersteller (Galderma Restylane®, Merz Belotero®, Profhilo®). Jede Ampulle verfügt über eine transparente Chargen-Rückverfolgbarkeit."
+                : "We exclusively utilize clinically proven, original preparations from globally recognized pharmaceutical leaders (Galderma Restylane®, Merz Belotero®, Profhilo®). Complete batch traceability is guaranteed."}
             </p>
             <div className="pillar-tags">
               <span className="pillar-tag">Swissmedic Zulassung</span>
@@ -320,12 +319,6 @@ export default function QualitaetZertifizierungPage() {
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td><strong>Botulinumtoxin Typ A</strong></td>
-                <td>Allergan Aesthetics (Botox® / Vistabel®) / Merz (Bocouture®)</td>
-                <td><span className="status-pill">Swissmedic registriert</span></td>
-                <td>Lückenlose Kühlkette (2–8°C), Originalversiegelung</td>
-              </tr>
               <tr>
                 <td><strong>Hyaluronsäure-Filler</strong></td>
                 <td>Galderma (Restylane®) / Merz (Belotero®) / Allergan (Juvéderm®)</td>

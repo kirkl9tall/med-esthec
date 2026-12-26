@@ -12,24 +12,20 @@ export default function FaltenbehandlungZuerichPage() {
 
   const faqs = [
     {
-      q: "Welche Methode ist für meine Falten die beste: Botox oder Hyaluron?",
-      a: "Das hängt von der Art der Falte ab: Mimische Falten (Zornesfalte, Stirnfalten, Krähenfüsse) entstehen durch ständige Muskelkontraktion und werden idealerweise mit Botulinumtoxin (Botox) entspannt. Statische Falten und Volumenverluste (Nasolabialfalten, Marionettenfalten) resultieren aus dem Absacken des Gewebes und werden mit Hyaluronsäure-Fillern sanft angehoben. Oft erzielt eine abgestimmte Kombination das harmonischste Resultat.",
+      q: "Welche Methode eignet sich für meine Falten?",
+      a: "Das hängt von der Art der Falte ab: Statische Falten und Volumenverluste (Nasolabialfalten, Marionettenfalten) resultieren aus dem Absacken des Gewebes und werden mit Hyaluronsäure-Fillern sanft angehoben. Die passende Methode legen wir im ärztlichen Beratungsgespräch gemeinsam fest.",
     },
     {
       q: "Was kostet eine Faltenbehandlung in Zürich bei MedEsthec?",
-      a: "Faltenbehandlungen mit Botox beginnen ab CHF 250.– für 1 Zone (z.B. Zornesfalte). 2 Zonen kosten CHF 450.–, 3 Zonen (Full Face) CHF 550.–. Faltenbehandlungen mit Hyaluron starten ab CHF 450.–. Alle Preise beinhalten eine ausführliche ärztliche Beratung sowie eine kostenlose Verlaufskontrolle nach 14 Tagen.",
+      a: "Faltenbehandlungen mit Hyaluron starten ab CHF 450.–. Alle Preise beinhalten eine ausführliche ärztliche Beratung sowie eine kostenlose Verlaufskontrolle nach 14 Tagen.",
     },
     {
-      q: "Wie lange dauert die Behandlung und gibt es Ausfallzeiten?",
-      a: "Die reine Injektion dauert meist nur 15 bis 20 Minuten («Lunchtime Treatment»). Sie sind unmittelbar danach wieder gesellschaftsfähig. Minimale Rötungen an den Einstichstellen klingen in der Regel innerhalb weniger Stunden ab und können bei Bedarf dezent überschminkt werden.",
+      q: "Gibt es nach der Behandlung Ausfallzeiten?",
+      a: "Nach einer Behandlung mit Hyaluronsäure sind Sie in der Regel sofort wieder gesellschaftsfähig. Minimale Rötungen an den Einstichstellen klingen in der Regel innerhalb weniger Stunden ab und können bei Bedarf dezent überschminkt werden.",
     },
     {
-      q: "Bleibt meine natürliche Mimik erhalten?",
-      a: "Ja, uneingeschränkt. Dipl. Arzt Awad Abuawad praktiziert das moderne Konzept des «Baby-Botox» und des feindosierten Volumenaufbaus. Wir möchten Falten glätten und Müdigkeit aus dem Gesicht nehmen, ohne Ihnen Ihre lebendige, sympathische Ausstrahlung zu rauben.",
-    },
-    {
-      q: "Ab welchem Alter ist eine Faltenbehandlung sinnvoll?",
-      a: "Präventive Behandlungen («Prejuvenation») beginnen häufig ab Ende 20 oder Anfang 30, sobald sich feine Mimiklinien auch im Ruhezustand nicht mehr vollständig glätten. Bei tieferen Falten im fortgeschrittenen Alter kombinieren wir Muskelentspannung mit gezieltem Feuchtigkeits- und Kollagenaufbau.",
+      q: "Wie lange hält das Ergebnis einer Faltenbehandlung?",
+      a: "Hyaluron-Filler halten zwischen 9 und 18 Monaten.",
     },
   ];
 
@@ -108,7 +104,7 @@ export default function FaltenbehandlungZuerichPage() {
             <div className="tag-badge">Ganzheitliche Faltenbehandlung · Seefeld</div>
             <h1 className="main-h1">Faltenbehandlung in Zürich — Sanft, Natürlich & ohne OP</h1>
             <p className="lead-text">
-              Frische, erholte Ausstrahlung und sichtbare Faltenglättung durch ärztlich abgestimmte Verfahren: Botox für mimische Falten, Hyaluron für Volumenverluste und Biostimulatoren für tiefe Kollagenerneuerung bei MedEsthec an der Seefeldstrasse 187.
+              Frische, erholte Ausstrahlung und sichtbare Faltenglättung durch ärztlich abgestimmte Verfahren: Hyaluron für Volumenverluste und Biostimulatoren für tiefe Kollagenerneuerung bei MedEsthec an der Seefeldstrasse 187.
             </p>
             <div className="hero-actions">
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">
@@ -120,7 +116,7 @@ export default function FaltenbehandlungZuerichPage() {
             </div>
           </div>
           <div className="hero-img-wrap">
-            <img src="/botox.jpeg" alt="Faltenbehandlung Zürich Seefeld" className="hero-img" />
+            <img src="/beratung.webp" alt="Faltenbehandlung Zürich Seefeld" className="hero-img" />
           </div>
         </div>
       </section>
@@ -129,18 +125,14 @@ export default function FaltenbehandlungZuerichPage() {
         <div>
           <h2 className="section-title">Moderne Faltenbehandlung: Ursachen gezielt therapieren</h2>
           <p className="content-p">
-            Falten sind nicht gleich Falten. In der modernen ästhetischen Medizin unterscheiden wir präzise zwischen dynamischen Mimikfalten und statischen Schwerkraftfalten. Während Mimikfalten durch tausendfaches Anspannen bestimmter Gesichtsmuskeln entstehen, resultieren statische Falten aus dem natürlichen Abbau von Hyaluron, Kollagen und subkutanem Fettgewebe.
+            Falten sind nicht gleich Falten. Statische Falten resultieren aus dem natürlichen Abbau von Hyaluron, Kollagen und subkutanem Fettgewebe.
           </p>
           <p className="content-p">
-            In der Praxis MedEsthec in Zürich Seefeld wendet <strong>Dipl. Arzt Awad Abuawad</strong> für jede Faltenart das wissenschaftlich fundierte, schonendste Therapieverfahren an. Wir verzichten auf radikale chirurgische Eingriffe und setzen auf die intelligente Kombination von muskelentspannenden Injektionen, feuchtigkeitsspendenden Fillern und innovativer Kollagenstimulation.
+            In der Praxis MedEsthec in Zürich Seefeld wendet <strong>Dipl. Arzt Awad Abuawad</strong> für jede Faltenart das wissenschaftlich fundierte, schonendste Therapieverfahren an. Wir verzichten auf radikale chirurgische Eingriffe und setzen auf die intelligente Kombination von feuchtigkeitsspendenden Fillern und innovativer Kollagenstimulation.
           </p>
 
           <h2 className="section-title">Unsere Methoden zur Faltenglättung im Überblick</h2>
           <div className="methods-grid">
-            <div className="method-card">
-              <h3>Botulinumtoxin (Botox)</h3>
-              <p>Entspannt die mimischen Muskeln an Zornesfalte, Stirn und Krähenfüssen für einen gelassenen Blick ab CHF 250.–.</p>
-            </div>
             <div className="method-card">
               <h3>Hyaluronsäure-Filler</h3>
               <p>Gleicht Volumenverluste an Nasolabialfalten, Marionettenlinien und Wangen sofort von unten aus ab CHF 450.–.</p>
@@ -161,7 +153,7 @@ export default function FaltenbehandlungZuerichPage() {
               <div className="step-num">01</div>
               <div className="step-body">
                 <h4>Ärztliche Faltenanalyse</h4>
-                <p>Begutachtung des Gesichts in Ruhe und in Bewegung zur exakten Differenzierung der Faltentypen.</p>
+                <p>Begutachtung des Gesichts zur exakten Differenzierung der Faltentypen.</p>
               </div>
             </div>
             <div className="step-row">
@@ -175,7 +167,7 @@ export default function FaltenbehandlungZuerichPage() {
               <div className="step-num">03</div>
               <div className="step-body">
                 <h4>Präzise & schmerzarme Injektion</h4>
-                <p>Verwendung von mikrofeinen Spezialkanülen mit lokaler Kühlung oder Betäubungscreme. Dauer: 15–30 Minuten.</p>
+                <p>Verwendung von mikrofeinen Spezialkanülen mit lokaler Kühlung oder Betäubungscreme.</p>
               </div>
             </div>
             <div className="step-row">
@@ -214,19 +206,11 @@ export default function FaltenbehandlungZuerichPage() {
             </div>
             <div className="info-row">
               <span className="info-label">Methoden</span>
-              <span className="info-val">Botox, Hyaluron, Laser</span>
-            </div>
-            <div className="info-row">
-              <span className="info-label">Dauer</span>
-              <span className="info-val">ca. 20–30 Minuten</span>
+              <span className="info-val">Hyaluron, Biostimulatoren, Laser</span>
             </div>
             <div className="info-row">
               <span className="info-label">Ausfallzeit</span>
               <span className="info-val">Keine (sofort ausgehfähig)</span>
-            </div>
-            <div className="info-row">
-              <span className="info-label">Botox ab</span>
-              <span className="info-val">CHF 250.–</span>
             </div>
             <div className="info-row">
               <span className="info-label">Hyaluron ab</span>

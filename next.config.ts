@@ -5,6 +5,26 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/behandlungen/botox",
+        destination: "/behandlungen/falten",
+        permanent: true,
+      },
+      {
+        source: "/botox-zuerich-seefeld",
+        destination: "/behandlungen/falten",
+        permanent: true,
+      },
+      {
+        source: "/botox-zuerich-altstetten",
+        destination: "/behandlungen/falten",
+        permanent: true,
+      },
+      {
+        source: "/portfolios/botox",
+        destination: "/behandlungen/falten",
+        permanent: true,
+      },
+      {
         source: "/portfolios/fett-weg-spritze",
         destination: "/behandlungen/lipolyse",
         permanent: true,

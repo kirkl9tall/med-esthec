@@ -5,7 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastMod = new Date();
 
   const treatments = [
-    "beratung", "biorevitalisierung", "botox", "endolifting", "falten", 
+    "beratung", "biorevitalisierung", "endolifting", "falten", 
     "haarentfernung", "hyaluron", "hylase", "hyperhidrosis", "ivdrip", 
     "julaine", "lipolyse", "mesotherapie", "prp", "radiofrequenz", 
     "sculptra", "secretpro", "vaginalverjuengung", "zo-skinhealth"
@@ -22,10 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base,                          lastModified: lastMod, changeFrequency: "monthly",  priority: 1.0 },
     { url: `${base}/behandlungen`,        lastModified: lastMod, changeFrequency: "monthly",  priority: 0.9 },
     ...treatmentUrls,
-    { url: `${base}/botox-zuerich-seefeld`,       lastModified: lastMod, changeFrequency: "monthly",  priority: 0.85 },
     { url: `${base}/hyaluron-zuerich-seefeld`,   lastModified: lastMod, changeFrequency: "monthly",  priority: 0.85 },
     { url: `${base}/endolifting-zuerich-seefeld`,lastModified: lastMod, changeFrequency: "monthly",  priority: 0.85 },
-    { url: `${base}/botox-zuerich-altstetten`,   lastModified: lastMod, changeFrequency: "monthly",  priority: 0.85 },
     { url: `${base}/hyaluron-zuerich-altstetten`,lastModified: lastMod, changeFrequency: "monthly",  priority: 0.85 },
     { url: `${base}/lippen-aufspritzen-zuerich`, lastModified: lastMod, changeFrequency: "monthly",  priority: 0.85 },
     { url: `${base}/fett-weg-spritze-zuerich`,   lastModified: lastMod, changeFrequency: "monthly",  priority: 0.85 },

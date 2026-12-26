@@ -134,7 +134,7 @@ export default function UeberUnsPage() {
               Als eidgenössisch diplomierter Arzt und Facharzt für Allgemeinmedizin FMH verfügt Dipl. Arzt Awad Abuawad über mehr als 15 Jahre Praxiserfahrung in der Schweizer Grundversorgung und ästhetischen Medizin. Sein fundiertes anatomisches Wissen über die Gesichtsmuskulatur, Nervenbahnen und Gefässstrukturen garantiert Ihnen höchste Behandlungssicherheit bei jeder Injektion und Laseranwendung.
             </p>
             <p className="prose-text">
-              Durch kontinuierliche Weiterbildung an anerkannten medizinischen Akademien in der Schweiz und international hält er das Behandlungsspektrum von MedEsthec stets auf dem neuesten Stand der klinischen Forschung. Seine Behandlungsphilosophie ist geprägt von Schweizer Präzision, Empathie und der Überzeugung, dass bei ästhetischen Interventionen weniger oft mehr ist («Baby-Botox» und typgerechter Volumenaufbau).
+              Durch kontinuierliche Weiterbildung an anerkannten medizinischen Akademien in der Schweiz und international hält er das Behandlungsspektrum von MedEsthec stets auf dem neuesten Stand der klinischen Forschung. Seine Behandlungsphilosophie ist geprägt von Schweizer Präzision, Empathie und der Überzeugung, dass bei ästhetischen Interventionen weniger oft mehr ist.
             </p>
 
             <div className="stats-banner">
@@ -161,12 +161,12 @@ export default function UeberUnsPage() {
               <div className="philo-item">
                 <div className="philo-icon">🌿</div>
                 <h3>Natürlichkeit zuerst</h3>
-                <p>Kein künstlicher «Frozen Look» und keine übertriebenen Konturen. Wir betonen Ihre individuellen Vorzüge und glätten Falten so dezent, dass Ihr Gesicht frisch und lebendig bleibt.</p>
+                <p>Keine übertriebenen Konturen. Wir betonen Ihre individuellen Vorzüge und glätten Falten so dezent, dass Ihr Gesicht frisch und lebendig bleibt.</p>
               </div>
               <div className="philo-item">
                 <div className="philo-icon">🔬</div>
                 <h3>Medizinische Evidenz</h3>
-                <p>Wir verwenden ausnahmslos in der Schweiz zugelassene, klinisch geprüfte Originalpräparate führender Hersteller (wie Botox®, Juvederm®, Restylane® und Neauvia®).</p>
+                <p>Wir verwenden ausnahmslos in der Schweiz zugelassene, klinisch geprüfte Originalpräparate führender Hersteller (wie Juvederm®, Restylane® und Neauvia®).</p>
               </div>
               <div className="philo-item">
                 <div className="philo-icon">🤝</div>
@@ -213,9 +213,9 @@ export default function UeberUnsPage() {
               Entdecken Sie unsere beliebtesten medizinisch-ästhetischen Leistungen und vereinbaren Sie ein individuelles Beratungsgespräch:
             </p>
             <div className="services-menu">
-              <Link href="/behandlungen/botox" className="svc-link">
-                <span><strong>Botox Behandlung</strong> — Zornesfalte & Stirn</span>
-                <span>ab CHF 250.– →</span>
+              <Link href="/behandlungen/falten" className="svc-link">
+                <span><strong>Faltenbehandlung</strong> — Sanfte Faltenglättung</span>
+                <span>Mehr erfahren →</span>
               </Link>
               <Link href="/behandlungen/hyaluron" className="svc-link">
                 <span><strong>Hyaluronsäure</strong> — Lippen & Volumen</span>

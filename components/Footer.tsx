@@ -203,20 +203,12 @@ export default function Footer({ lang }: { lang: Lang }) {
               fontSize: 13,
               color: 'rgba(255,255,255,0.85)'
             }}>
-              <Link href="/botox-zuerich-seefeld" style={{ color: 'rgba(255,255,255,0.85)', textDecoration: 'none' }}>
-                {lang === 'de' ? 'Botox Zürich Seefeld' : 'Botox Zurich Seefeld'}
-              </Link>
-              <span style={{ color: 'rgba(255,255,255,0.2)' }}>·</span>
               <Link href="/hyaluron-zuerich-seefeld" style={{ color: 'rgba(255,255,255,0.85)', textDecoration: 'none' }}>
                 {lang === 'de' ? 'Hyaluron Zürich Seefeld' : 'Hyaluron Zurich Seefeld'}
               </Link>
               <span style={{ color: 'rgba(255,255,255,0.2)' }}>·</span>
               <Link href="/endolifting-zuerich-seefeld" style={{ color: 'rgba(255,255,255,0.85)', textDecoration: 'none' }}>
                 {lang === 'de' ? 'Endolifting Seefeld' : 'Endolifting Seefeld'}
-              </Link>
-              <span style={{ color: 'rgba(255,255,255,0.2)' }}>·</span>
-              <Link href="/botox-zuerich-altstetten" style={{ color: 'rgba(255,255,255,0.85)', textDecoration: 'none' }}>
-                {lang === 'de' ? 'Botox Zürich Altstetten' : 'Botox Zurich Altstetten'}
               </Link>
               <span style={{ color: 'rgba(255,255,255,0.2)' }}>·</span>
               <Link href="/hyaluron-zuerich-altstetten" style={{ color: 'rgba(255,255,255,0.85)', textDecoration: 'none' }}>

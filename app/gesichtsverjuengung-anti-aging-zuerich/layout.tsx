@@ -11,7 +11,6 @@ export const metadata: Metadata = {
     "Behandlung feiner Falten",
     "Ästhetische Gesichtsbehandlung Zürich",
     "Faltenbehandlung Zürich",
-    "Botox Zürich",
     "Hyaluron Zürich",
     "Endolifting Zürich",
     "SecretPro Zürich",
@@ -63,36 +62,7 @@ const jsonLd = {
   },
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Gibt es garantierte Behandlungserfolge bei der Gesichtsverjüngung?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Nein. Nach den Bestimmungen des Schweizer Heilmittelrechts dürfen keine garantierten Verjüngungs- oder Behandlungserfolge versprochen werden. Die Ergebnisse variieren individuell je nach Hautzustand, Alter, Lebensstil und genetischer Veranlagung.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Welche Verfahren werden bei Jerumed Ästhetik angeboten?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Wir bieten Botulinumtoxin (Botox®), Hyaluronsäure-Filler, Skinbooster, PRP-Eigenbluttherapie, Endolifting Laser, SecretPro RF-Microneedling & fraktionierten CO₂-Laser, Biostimulatoren (Sculptra®) sowie medizinische ZO® Skin Health Pflege an.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "An welchen Standorten wird die Gesichtsverjüngung angeboten?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Die Behandlungen stehen Ihnen an unseren Standorten in Zürich Altstetten, Zürich Seefeld und Dübendorf zur Verfügung.",
-      },
-    },
-  ],
-};
+const faqSchema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Gibt es garantierte Behandlungserfolge bei der Gesichtsverjüngung?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Gesetzlich und medizinisch dürfen und können keine garantierten Verjüngungs- oder Behandlungserfolge versprochen werden. Jede Haut reagiert biologisch individuell abhängig von Alter, Gewebeelastizität und Lebensweise. In einer fundierten Vorabberatung definieren wir realistische Ziele."}}, {"@type": "Question", "name": "Welche Methoden eignen sich zur Behandlung feiner Falten?", "acceptedAnswer": {"@type": "Answer", "text": "Feine Knitterfältchen und Trockenheitsfalten sprechen besonders gut auf Skinbooster (Tiefenhydratation), PRP-Eigenbluttherapie, Radiofrequenz-Microneedling (SecretPro) oder therapeutische ZO® Skin Health Protokolle an."}}, {"@type": "Question", "name": "Wie lange halten die Resultate an?", "acceptedAnswer": {"@type": "Answer", "text": "Je nach Verfahren: Hyaluron und Skinbooster halten 6–12 Monate, während apparative Kollagenstimulatoren (Endolift, Sculptra, SecretPro) die Gewebestruktur für 12 bis 24 Monate verbessern können."}}, {"@type": "Question", "name": "An welchen Standorten wird die Behandlung angeboten?", "acceptedAnswer": {"@type": "Answer", "text": "Die ärztliche Gesichtsverjüngung steht Ihnen im Praxennetzwerk Jerumed an drei Standorten offen: Zürich Altstetten (Badenerstrasse 621), Zürich Seefeld (Seefeldstrasse 187) und Dübendorf (Leepüntstrasse 5)."}}]};
 
 export default function GesichtsverjuengungLayout({ children }: { children: React.ReactNode }) {
   return (
