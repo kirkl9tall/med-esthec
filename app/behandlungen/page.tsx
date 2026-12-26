@@ -1,11 +1,18 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import NavBar, { Lang } from "@/components/NavBar";
+import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
-import { onImageError } from "@/components/imageFallback";
+import { PageHero } from "@/components/page";
+import { Price, RoundPhoto, Wrap } from "@/components/ui";
+import { roundPhoto, type PhotoSrc } from "@/lib/photos";
+import type { Lang } from "@/lib/site";
+import s from "@/components/page/page.module.css";
 
-const treatments = [
+interface ItemText { name: string; cat: string; price: string; note: string; desc: string; tags: string[] }
+interface Item { slug: string; img: PhotoSrc; de: ItemText; en: ItemText }
+
+const treatments: Item[] = [
   { slug:"beratung", img:"/beratung.webp",
     de:{ name:"Beratungsgespräch", cat:"Beratung", price:"CHF 100.–", note:"Wird bei Behandlung innerhalb 30 Tagen angerechnet", desc:"Ausführliches Erstgespräch und individueller Behandlungsplan. Wir nehmen uns Zeit für Ihre Wünsche.", tags:["Beratung"] },
     en:{ name:"Consultation", cat:"Consultation", price:"CHF 100.–", note:"Credited toward treatment booked within 30 days", desc:"Detailed initial consultation and individual treatment plan. We take time to understand your wishes.", tags:["Beratung"] } },
@@ -53,94 +60,80 @@ const treatments = [
     en:{ name:"Vaginal Rejuvenation", cat:"Intimate Aesthetics", price:"CHF 800.– / session", note:"3-session package CHF 2'100.–", desc:"Non-surgical intimate aesthetics with bipolar radiofrequency (Sectum) and diode laser. NEAUVIA Nrose Protocol — certified physician.", tags:["Intimästhetik"] } },
 ];
 
-const catDe=["Alle","Gesicht","Körper","Wellness","Skincare","Intimästhetik","Beratung"];
-const catEn=["All","Face","Body","Wellness","Skincare","Intimate Aesthetics","Consultation"];
-const catKey=["all","Gesicht","Körper","Wellness","Skincare","Intimästhetik","Beratung"];
+/* `key` is one of the tags above */
+const CATEGORIES = [
+  { key: "all", de: "Alle", en: "All" },
+  { key: "Gesicht", de: "Gesicht", en: "Face" },
+  { key: "Körper", de: "Körper", en: "Body" },
+  { key: "Wellness", de: "Wellness", en: "Wellness" },
+  { key: "Skincare", de: "Skincare", en: "Skincare" },
+  { key: "Intimästhetik", de: "Intimästhetik", en: "Intimate Aesthetics" },
+  { key: "Beratung", de: "Beratung", en: "Consultation" },
+];
+
+const TEXT = {
+  de: {
+    tag: "Unsere Behandlungen",
+    title: "Die passende Behandlung\nfür jedes Anliegen",
+    categories: "Behandlungskategorien im Überblick",
+    all: "Alle Behandlungen bei MedEsthec Zürich Seefeld",
+    intro: "Entdecken Sie unser ganzheitliches Angebot an minimal-invasiven Behandlungen: von der Faltenbehandlung mit Hyaluron über innovative Laser-Hautstraffung (Endolifting) und PRP-Eigenbluttherapie bis hin zu gezielter Fettreduktion (Lipolyse) und medizinischer Dermakosmetik. Alle Behandlungen werden persönlich von Dipl. Arzt Awad Abuawad durchgeführt.",
+    more: "Mehr erfahren →",
+  },
+  en: {
+    tag: "Our Treatments",
+    title: "The right treatment\nfor every concern",
+    categories: "Treatment Categories Overview",
+    all: "All Treatments at MedEsthec Zurich Seefeld",
+    intro: "Explore our comprehensive range of minimally invasive treatments: from wrinkle treatment with Hyaluron to advanced laser skin tightening (Endolifting), PRP autologous therapy, and targeted fat reduction (Lipolysis). All procedures conducted by Dipl. Arzt Awad Abuawad.",
+    more: "Learn more →",
+  },
+};
 
 export default function BehandlungenPage() {
   const [lang, setLang] = useState<Lang>("de");
   const [filter, setFilter] = useState("all");
-  const cats = lang==="de" ? catDe : catEn;
-  const filtered = filter==="all" ? treatments : treatments.filter(t=>{
-    const tags = lang==="de" ? t.de.tags : t.en.tags;
-    const map:Record<string,string[]>={Gesicht:["Gesicht","Face"],Körper:["Körper","Body"],Wellness:["Wellness"],Skincare:["Skincare"],Intimästhetik:["Intimästhetik","Intimate Aesthetics"],Beratung:["Beratung","Consultation"]};
-    return (map[filter]??[]).some(k=>tags.includes(k));
-  });
+  const t = TEXT[lang];
+  const shown = treatments.filter((item) => filter === "all" || item[lang].tags.includes(filter));
 
   return (
     <>
-      <style>{`
-        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-        :root{--beige:#f5f0e8;--beige2:#ede7db;--rose:#e8c4b8;--rosedark:#b87060;--sage:#4a5e4a;--sage2:#3a4e3a;--cream:#faf8f4;--dark:#2a2a2a;--text:#444;--muted:#888;--border:#ddd6cc;}
-        body{font-family:var(--font-dm-sans),sans-serif;color:var(--text);background:var(--cream);font-weight:300;}
-        .b-hero{background:var(--beige);padding:56px 80px 44px;border-bottom:1px solid var(--border);}
-        .b-hero-in{max-width:1280px;margin:0 auto;}
-        .tag{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--rosedark);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
-        .tag::before{content:'';width:28px;height:1px;background:var(--rosedark);}
-        .fbar{background:var(--cream);padding:26px 80px;border-bottom:1px solid var(--border);}
-        .fin{max-width:1280px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;}
-        .fb{padding:8px 20px;font-size:12px;letter-spacing:0.1em;border:1px solid var(--border);border-radius:2px;cursor:pointer;font-family:inherit;transition:all 0.2s;background:white;color:var(--text);}
-        .fb.active{background:var(--sage);color:white;border-color:var(--sage);}
-        .fb:hover:not(.active){border-color:var(--rosedark);color:var(--rosedark);}
-        .grid-w{padding:60px 80px 100px;background:white;}
-        .grid-i{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-        .card{background:var(--cream);border-radius:4px;overflow:hidden;border:1px solid var(--border);transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;}
-        .card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(184,112,96,0.14);border-color:var(--rosedark);}
-        .card img{width:100%;height:220px;object-fit:cover;display:block;}
-        .card-b{padding:22px 24px 26px;}
-        .card-cat{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--rosedark);margin-bottom:5px;}
-        .card-name{font-family:var(--font-dm-serif),serif;font-size:18px;color:var(--sage2);margin-bottom:5px;line-height:1.25;}
-        .card-price{font-size:14px;font-weight:500;color:var(--sage);margin-bottom:3px;}
-        .card-note{font-size:11px;color:var(--muted);margin-bottom:10px;}
-        .card-desc{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:14px;}
-        .card-cta{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--rosedark);font-weight:500;text-decoration:none;}
-        @media(max-width:960px){.b-hero,.grid-w{padding-left:28px;padding-right:28px;}.b-hero{padding-top:44px;padding-bottom:34px;}.fbar{padding:18px 28px;}.grid-i{grid-template-columns:1fr 1fr;}}
-        @media(max-width:600px){.b-hero{padding:36px 16px 28px;}.fbar{padding:14px 16px;}.fb{padding:6px 12px;font-size:11px;}.grid-w{padding:32px 16px 60px;}.grid-i{grid-template-columns:1fr;}.card img{height:180px;}}
-      `}</style>
       <NavBar lang={lang} setLang={setLang} />
-      <div className="b-hero"><div className="b-hero-in">
-        <div className="tag">{lang==="de"?"Unsere Behandlungen":"Our Treatments"}</div>
-        <h1 style={{fontFamily:"'DM Serif Display',serif",fontSize:"clamp(30px,3.8vw,48px)",color:"var(--sage2)",fontWeight:400,lineHeight:1.2,whiteSpace:"pre-line"}}>
-          {lang==="de"?"Die passende Behandlung\nfür jedes Anliegen":"The right treatment\nfor every concern"}
-        </h1>
-      </div></div>
-      <div className="fbar"><div className="fin">
-        <h2 style={{width:"100%",fontFamily:"'DM Serif Display',serif",fontSize:22,color:"var(--sage2)",marginBottom:12,fontWeight:400}}>
-          {lang==="de"?"Behandlungskategorien im Überblick":"Treatment Categories Overview"}
-        </h2>
-        {cats.map((c,i)=><button key={c} onClick={()=>setFilter(catKey[i])} className={`fb${filter===catKey[i]?" active":""}`}>{c}</button>)}
-      </div></div>
-      <div className="grid-w">
-        <div style={{maxWidth:1280,margin:"0 auto 40px"}}>
-          <h2 style={{fontFamily:"'DM Serif Display',serif",fontSize:28,color:"var(--sage2)",marginBottom:14,fontWeight:400}}>
-            {lang==="de"?"Alle Behandlungen bei MedEsthec Zürich Seefeld":"All Treatments at MedEsthec Zurich Seefeld"}
-          </h2>
-          <p style={{fontSize:15,color:"#555",lineHeight:1.75,maxWidth:850}}>
-            {lang==="de"
-              ? "Entdecken Sie unser ganzheitliches Angebot an minimal-invasiven Behandlungen: von der Faltenbehandlung mit Hyaluron über innovative Laser-Hautstraffung (Endolifting) und PRP-Eigenbluttherapie bis hin zu gezielter Fettreduktion (Lipolyse) und medizinischer Dermakosmetik. Alle Behandlungen werden persönlich von Dipl. Arzt Awad Abuawad durchgeführt."
-              : "Explore our comprehensive range of minimally invasive treatments: from wrinkle treatment with Hyaluron to advanced laser skin tightening (Endolifting), PRP autologous therapy, and targeted fat reduction (Lipolysis). All procedures conducted by Dipl. Arzt Awad Abuawad."}
-          </p>
-        </div>
-        <div className="grid-i">
-        {filtered.map(tr=>{
-          const d=lang==="de"?tr.de:tr.en;
-          return(
-            <Link href={`/behandlungen/${tr.slug}`} key={tr.slug} className="card">
-              <img src={tr.img} alt={d.name} onError={onImageError} />
-              <div className="card-b">
-                <div className="card-cat">{d.cat}</div>
-                <h3 className="card-name" style={{fontSize:18,fontWeight:400}}>{d.name}</h3>
-                <div className="card-price">{d.price}</div>
-                <div className="card-note">{d.note}</div>
-                <p className="card-desc">{d.desc}</p>
-                <span className="card-cta">
-                  {lang==="de"?"Mehr erfahren →":"Learn more →"}
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </div></div>
+      <main>
+        <PageHero tag={t.tag} title={t.title} />
+        <Wrap className={s.section}>
+          <h2 className={s.sectionTitle}>{t.categories}</h2>
+          <div className={s.filters}>
+            {CATEGORIES.map((cat) => (
+              <button key={cat.key} type="button" aria-pressed={filter === cat.key} onClick={() => setFilter(cat.key)}>
+                {cat[lang]}
+              </button>
+            ))}
+          </div>
+
+          <h2 className={s.sectionTitle}>{t.all}</h2>
+          <p className={s.intro}>{t.intro}</p>
+          <div className={s.treatments}>
+            {shown.map((item) => {
+              const text = item[lang];
+              return (
+                <Link href={`/behandlungen/${item.slug}`} key={item.slug}>
+                  {/* sizes: wider than the circle, because the sides of the photo are cropped */}
+                  <RoundPhoto {...roundPhoto(item.img)} alt={text.name} sizes="(max-width: 640px) 170px, 420px" />
+                  <div>
+                    <p className={s.category}>{text.cat}</p>
+                    <h3>{text.name}</h3>
+                    <Price>{text.price}</Price>
+                    <p className={s.note}>{text.note}</p>
+                    <p>{text.desc}</p>
+                    <span className={s.moreLink}>{t.more}</span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </Wrap>
+      </main>
       <Footer lang={lang} />
     </>
   );

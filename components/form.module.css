@@ -1,0 +1,20 @@
+/* Shared form styles */
+.form {
+  display: grid; gap: 18px; padding: clamp(22px, 3vw, 40px);
+  border-radius: var(--radius-card); background: var(--c-white); color: var(--c-ink);
+}
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: grid; align-content: start; gap: 6px; min-width: 0; font-size: 0.95rem; font-weight: 500; }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 52px; padding: 12px 14px;
+  border: 1px solid var(--c-field); border-radius: var(--radius-field);
+  background-color: var(--c-white); color: var(--c-ink); font: 400 1.0625rem/1.5 var(--font-text);
+}
+.field textarea { resize: vertical; }
+.field [aria-invalid] { border-color: var(--c-error); }
+.problem { color: var(--c-error); }
+.status { min-height: 1.5em; font-weight: 500; }
+
+@media (max-width: 560px) {
+  .two { grid-template-columns: 1fr; }
+}

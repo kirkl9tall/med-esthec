@@ -1,0 +1,14 @@
+.overlay { position: fixed; inset: 0; z-index: 999; background: rgba(38, 64, 47, 0.45); }
+.banner {
+  position: fixed; z-index: 1000; left: 50%; bottom: 24px; transform: translateX(-50%);
+  width: min(620px, 100% - 32px); max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain;
+  padding: clamp(24px, 4vw, 36px); border-radius: var(--radius-card);
+  background: var(--c-white); color: var(--c-ink); font: 400 1rem/1.6 var(--font-text);
+}
+.banner h2 { margin: 0 0 8px; padding: 0; border: 0; color: var(--c-deep); font: 400 var(--text-h3)/1.25 var(--font-title); }
+.banner p { color: inherit; font-size: inherit; line-height: inherit; white-space: normal; }
+.banner p a { color: var(--c-rose); font-weight: 600; text-decoration: underline; }
+/* Only a starting point for the keyboard; the controls inside show their own focus ring */
+.banner:focus { outline: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+@media (max-width: 560px) { .actions > * { width: 100%; } }

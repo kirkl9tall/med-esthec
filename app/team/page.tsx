@@ -1,11 +1,16 @@
 "use client";
 import { useState } from "react";
-import NavBar, { Lang } from "@/components/NavBar";
+import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import { PageHero, Tags } from "@/components/page";
+import { BookingButton, Button, RingPhoto, Wrap } from "@/components/ui";
+import { roundPhoto, type PhotoSrc } from "@/lib/photos";
+import type { Lang } from "@/lib/site";
+import s from "@/components/page/page.module.css";
 
 type CvItem = { period: string; title: string; sub: string };
 type TeamLangData = { role: string; desc: string; specialties: string[]; cv: CvItem[] | null };
-type TeamMember = { name: string; img: string; de: TeamLangData; en: TeamLangData };
+type TeamMember = { name: string; img: PhotoSrc; de: TeamLangData; en: TeamLangData };
 
 const teamMembers: TeamMember[] = [
   {
@@ -47,134 +52,54 @@ export default function TeamPage() {
 
   return (
     <>
-      <style>{`
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        :root { --beige:#f5f0e8;--beige2:#ede7db;--rose:#e8c4b8;--rosedark:#b87060;--sage:#4a5e4a;--sage2:#3a4e3a;--cream:#faf8f4;--dark:#2a2a2a;--text:#444;--muted:#888;--white:#fff;--border:#ddd6cc; }
-        body { font-family:var(--font-dm-sans),sans-serif;color:var(--text);background:var(--cream);font-weight:300; }
-
-        .t-hero{background:var(--beige);padding:80px 80px 60px;}
-        .t-hero-inner{max-width:1280px;margin:0 auto;}
-        .t-tag{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--rosedark);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
-        .t-tag::before{content:'';width:28px;height:1px;background:var(--rosedark);}
-
-        .t-body{padding:80px 80px 100px;background:white;}
-        .t-body-inner{max-width:1280px;margin:0 auto;}
-        .t-subtitle{font-family:var(--font-dm-serif),serif;font-size:clamp(24px,3vw,36px);color:var(--sage2);text-align:center;margin-bottom:60px;}
-
-        .t-grid{display:grid;grid-template-columns:minmax(auto,620px);justify-content:center;gap:32px;}
-        .t-card{background:var(--cream);border-radius:6px;overflow:hidden;border:1px solid var(--border);transition:box-shadow 0.3s;}
-        .t-card:hover{box-shadow:0 12px 40px rgba(0,0,0,0.08);}
-        .t-card-img{width:100%;height:460px;object-fit:cover;object-position:top center;display:block;}
-        .t-card-body{padding:36px;}
-        .t-card-role{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--rosedark);margin-bottom:8px;}
-        .t-card-name{font-family:var(--font-dm-serif),serif;font-size:26px;color:var(--sage2);margin-bottom:16px;}
-        .t-card-desc{font-size:14px;color:var(--muted);line-height:1.85;margin-bottom:24px;}
-
-        .t-label{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:block;}
-        .t-specialties{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
-        .t-specialty{font-size:11px;padding:5px 12px;background:var(--beige2);color:var(--sage2);border-radius:2px;letter-spacing:0.04em;}
-
-        .t-cv-item{display:flex;gap:16px;padding:12px 0;border-top:1px solid var(--border);}
-        .t-cv-period{font-size:11px;color:var(--muted);min-width:130px;padding-top:2px;flex-shrink:0;}
-        .t-cv-title{font-size:13px;color:var(--sage2);font-weight:500;line-height:1.4;}
-        .t-cv-sub{font-size:12px;color:var(--muted);margin-top:2px;}
-
-        .t-toggle{background:none;border:1px solid var(--border);cursor:pointer;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--sage2);font-family:inherit;padding:9px 18px;border-radius:2px;margin-bottom:8px;transition:all 0.2s;}
-        .t-toggle:hover{border-color:var(--rosedark);color:var(--rosedark);}
-
-        .t-book{display:inline-block;margin-top:20px;padding:13px 32px;background:var(--sage);color:white;text-decoration:none;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;border-radius:2px;transition:background 0.3s;}
-        .t-book:hover{background:var(--rosedark);}
-
-        @media(max-width:960px){
-          .t-hero{padding:60px 28px 40px;}
-          .t-body{padding:48px 28px 80px;}
-          .t-grid{grid-template-columns:1fr;gap:24px;}
-          .t-card-img{height:380px;}
-          .t-cv-period{min-width:100px;}
-        }
-        @media(max-width:600px){
-          .t-hero{padding:48px 20px 36px;}
-          .t-body{padding:36px 16px 60px;}
-          .t-card-img{height:300px;}
-          .t-card-body{padding:24px 20px;}
-          .t-card-name{font-size:22px;}
-          .t-cv-item{flex-direction:column;gap:4px;}
-          .t-cv-period{min-width:auto;}
-        }
-      `}</style>
-
       <NavBar lang={lang} setLang={setLang} />
+      <main>
+        <PageHero tag={t.tag} title={t.title}>
+          <p>{t.sub}</p>
+        </PageHero>
+        <Wrap className={s.section}>
+          {teamMembers.map((m) => {
+            const data = m[lang];
+            const isExpanded = expanded === m.name;
+            return (
+              <article key={m.name} className={s.member}>
+                <RingPhoto {...roundPhoto(m.img)} alt={m.name} preload sizes="(max-width: 900px) 80vw, 430px" />
+                <div>
+                  <p className={s.tag}>{data.role}</p>
+                  <h2>{m.name}</h2>
+                  <p>{data.desc}</p>
 
-      <main role="main">
-      <div className="t-hero">
-        <div className="t-hero-inner">
-          <div className="t-tag">{t.tag}</div>
-          <h1 style={{fontFamily:"'DM Serif Display',serif",fontSize:"clamp(36px,5vw,72px)",color:"var(--sage2)",fontWeight:400,lineHeight:1.1,whiteSpace:"pre-line"}}>
-            {t.title}
-          </h1>
-        </div>
-      </div>
+                  <h3>{t.expertise}</h3>
+                  <Tags items={data.specialties} />
 
-      <div className="t-body">
-        <div className="t-body-inner">
-          <div className="t-subtitle">{t.sub}</div>
-          <div className="t-grid" style={teamMembers.length === 1 ? {gridTemplateColumns:"minmax(0,560px)",justifyContent:"center"} : undefined}>
-            {teamMembers.map(m => {
-              const data = lang === "de" ? m.de : m.en;
-              const isExpanded = expanded === m.name;
-              return (
-                <div key={m.name} className="t-card">
-                  <img src={m.img} alt={m.name} className="t-card-img" />
-                  <div className="t-card-body">
-                    <div className="t-card-role">{data.role}</div>
-                    <div className="t-card-name">{m.name}</div>
-                    <p className="t-card-desc">{data.desc}</p>
-
-                    <span className="t-label">{t.expertise}</span>
-                    <div className="t-specialties">
-                      {data.specialties.map(s => <span key={s} className="t-specialty">{s}</span>)}
-                    </div>
-
-                    {data.cv && (
-                      <>
-                        <button
-                          className="t-toggle"
-                          aria-expanded={isExpanded}
-                          aria-label={`${t.career} für ${m.name}`}
-                          onClick={() => setExpanded(isExpanded ? null : m.name)}
-                        >
-                          {isExpanded ? `▲ ${t.showLess}` : `▼ ${t.showMore}`}
-                        </button>
-                        {isExpanded && (
-                          <div style={{marginTop:8}}>
-                            <span className="t-label">{t.career}</span>
-                            {data.cv.map(c => (
-                              <div key={c.period} className="t-cv-item">
-                                <div className="t-cv-period">{c.period}</div>
-                                <div>
-                                  <div className="t-cv-title">{c.title}</div>
-                                  {c.sub && <div className="t-cv-sub">{c.sub}</div>}
-                                </div>
+                  {data.cv && (
+                    <>
+                      <Button variant="alt" small className={s.toggle} aria-expanded={isExpanded}
+                        onClick={() => setExpanded(isExpanded ? null : m.name)}>
+                        {isExpanded ? `▲ ${t.showLess}` : `▼ ${t.showMore}`}
+                      </Button>
+                      {isExpanded && (
+                        <>
+                          <h3>{t.career}</h3>
+                          <dl className={s.career}>
+                            {data.cv.map((c) => (
+                              <div key={c.period}>
+                                <dt>{c.period}</dt>
+                                <dd><strong>{c.title}</strong>{c.sub && <span>{c.sub}</span>}</dd>
                               </div>
                             ))}
-                          </div>
-                        )}
-                      </>
-                    )}
-
-                    <a href="https://app.arzt-direkt.de/hausarztpraxis-zuerich/booking"
-                      target="_blank" rel="noopener noreferrer" className="t-book">
-                      {t.book}
-                    </a>
-                  </div>
+                          </dl>
+                        </>
+                      )}
+                    </>
+                  )}
+                  <div className={s.actions}><BookingButton>{t.book}</BookingButton></div>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+              </article>
+            );
+          })}
+        </Wrap>
       </main>
-
       <Footer lang={lang} />
     </>
   );

@@ -1,7 +1,11 @@
 "use client";
 import { useState } from "react";
-import NavBar, { Lang } from "@/components/NavBar";
+import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import { PageHero } from "@/components/page";
+import { BookingButton, Faq, Leaf, PhoneLink, Wrap } from "@/components/ui";
+import type { Lang } from "@/lib/site";
+import s from "@/components/page/page.module.css";
 
 const faqs = {
   de: [
@@ -102,36 +106,6 @@ const faqs = {
   ],
 };
 
-function AccordionItem({ q, a, id }: { q: string; a: string; id: number }) {
-  const [open, setOpen] = useState(false);
-  const ansId = `faq-ans-${id}`;
-  const btnId = `faq-btn-${id}`;
-  return (
-    <div style={{ borderBottom: "1px solid var(--border)" }}>
-      <h3 style={{ margin: 0, padding: 0, fontSize: "inherit", fontWeight: "inherit" }}>
-        <button
-          id={btnId}
-          aria-expanded={open}
-          aria-controls={ansId}
-          onClick={() => setOpen(!open)}
-          style={{
-            width: "100%", textAlign: "left", padding: "20px 0",
-            background: "none", border: "none", cursor: "pointer",
-            display: "flex", justifyContent: "space-between", alignItems: "center",
-            fontFamily: "'DM Sans', sans-serif", fontSize: 16, color: "var(--sage2)", fontWeight: 400
-          }}
-        >
-          <span>{q}</span>
-          <span style={{ fontSize: 22, color: "var(--rosedark)", fontWeight: 300, transition: "transform 0.2s", transform: open ? "rotate(45deg)" : "none" }}>+</span>
-        </button>
-      </h3>
-      {open && (
-        <div id={ansId} role="region" aria-labelledby={btnId} style={{ padding: "0 0 20px", fontSize: 14, lineHeight: 1.8, color: "var(--muted)" }}>{a}</div>
-      )}
-    </div>
-  );
-}
-
 const faqCategories = {
   de: [
     {
@@ -173,33 +147,6 @@ export default function FAQPage() {
 
   return (
     <>
-      <style>{`
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        :root {
-          --beige: #f5f0e8; --rose: #e8c4b8; --rosedark: #b87060;
-          --sage: #4a5e4a; --sage2: #3a4e3a; --cream: #faf8f4;
-          --text: #444; --muted: #888; --border: #ddd6cc;
-        }
-        body { font-family: var(--font-dm-sans), sans-serif; color: var(--text); background: var(--cream); font-weight: 300; }
-        .faq-hero { background: var(--beige); padding: 80px 80px 60px; }
-        .faq-hero-inner { max-width: 1280px; margin: 0 auto; }
-        .faq-tag { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rosedark); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
-        .faq-tag-line { width: 28px; height: 1px; background: var(--rosedark); display: inline-block; flex-shrink: 0; }
-        .faq-body { padding: 80px 80px 100px; }
-        .faq-inner { max-width: 800px; margin: 0 auto; }
-        .faq-cta { margin-top: 60px; background: var(--sage); border-radius: 4px; padding: 48px; text-align: center; }
-        @media (max-width: 960px) {
-          .faq-hero { padding: 60px 28px 40px; }
-          .faq-body { padding: 48px 28px 80px; }
-          .faq-cta { padding: 36px 24px; }
-        }
-        @media (max-width: 600px) {
-          .faq-hero { padding: 48px 20px 36px; }
-          .faq-body { padding: 36px 16px 60px; }
-          .faq-cta { padding: 28px 20px; }
-        }
-      `}</style>
-
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify({
@@ -226,57 +173,24 @@ export default function FAQPage() {
       />
 
       <NavBar lang={lang} setLang={setLang} />
-
-      <main role="main">
-      <div className="faq-hero">
-        <div className="faq-hero-inner">
-          <div className="faq-tag">
-            <span className="faq-tag-line" />
-            {t.tag}
-          </div>
-          <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: "clamp(36px,5vw,72px)", color: "var(--sage2)", fontWeight: 400, lineHeight: 1.1, whiteSpace: "pre-line" }}>
-            {t.title}
-          </h1>
-        </div>
-      </div>
-
-      <div className="faq-body">
-        <div className="faq-inner">
-          {faqCategories[lang].map((cat, catIdx) => (
-            <div key={catIdx} style={{ marginBottom: 48 }}>
-              <h2 style={{
-                fontFamily: "'DM Serif Display', serif",
-                fontSize: 24,
-                color: "var(--sage2)",
-                marginBottom: 20,
-                paddingBottom: 10,
-                borderBottom: "2px solid var(--rosedark)",
-                fontWeight: 400
-              }}>
-                {cat.title}
-              </h2>
-              {cat.indices.map(idx => {
-                const item = faqs[lang][idx];
-                return <AccordionItem key={idx} id={idx} q={item.q} a={item.a} />;
-              })}
-            </div>
+      <main>
+        <PageHero tag={t.tag} title={t.title} />
+        <Wrap className={`${s.section} ${s.narrow}`}>
+          {faqCategories[lang].map((cat) => (
+            <section key={cat.title} className={s.block}>
+              <h2>{cat.title}</h2>
+              <Faq headings items={cat.indices.map((i) => faqs[lang][i])} />
+            </section>
           ))}
 
-          <div className="faq-cta">
-            <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: 24, color: "white", marginBottom: 12 }}>{t.sub}</p>
-            <a href="tel:0442440990" style={{ fontFamily: "'DM Serif Display', serif", fontSize: 40, color: "var(--rose)", display: "block", textDecoration: "none", marginBottom: 24 }}>
-              044 244 09 90
-            </a>
-            <a href="https://app.arzt-direkt.de/hausarztpraxis-zuerich/booking"
-              target="_blank" rel="noopener noreferrer"
-              style={{ display: "inline-block", padding: "13px 32px", background: "var(--rosedark)", color: "white", textDecoration: "none", fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase" as const, borderRadius: 2, fontWeight: 500 }}>
-              {t.book}
-            </a>
+          <div className={s.callout}>
+            <Leaf className={s.calloutLeaf} />
+            <p className={s.title}>{t.sub}</p>
+            <div><PhoneLink className={s.phone} /></div>
+            <BookingButton>{t.book}</BookingButton>
           </div>
-        </div>
-      </div>
+        </Wrap>
       </main>
-
       <Footer lang={lang} />
     </>
   );
