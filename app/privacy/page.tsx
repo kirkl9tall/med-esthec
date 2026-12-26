@@ -1,15 +1,14 @@
 "use client";
-import { useState } from "react";
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { PageHero } from "@/components/page";
 import { Wrap } from "@/components/ui";
-import type { Lang } from "@/lib/site";
+import { useLang } from "@/lib/stored";
 import s from "@/components/page/page.module.css";
 
 export default function PrivacyPage() {
-  const [lang, setLang] = useState<Lang>("de");
+  const [lang, setLang] = useLang();
 
   const de = {
     tag: "Rechtliche Informationen",
@@ -33,7 +32,7 @@ export default function PrivacyPage() {
       },
       {
         title: "5. Cookies",
-        text: "Diese Website verwendet keine Tracking-Cookies. Es werden ausschliesslich technisch notwendige Cookies verwendet, die für den Betrieb der Website erforderlich sind."
+        text: "Diese Website verwendet Tracking-Cookies (Google Analytics) nur, wenn Sie im Cookie-Hinweis zustimmen; Ihre Wahl können Sie jederzeit unten auf jeder Seite über «Cookie-Einstellungen» ändern. Ohne Ihre Zustimmung gilt: Es werden ausschliesslich technisch notwendige Cookies verwendet, die für den Betrieb der Website erforderlich sind."
       },
       {
         title: "6. Server-Logfiles",
@@ -60,7 +59,7 @@ export default function PrivacyPage() {
     sections: [
       {
         title: "1. Data Controller",
-        text: "The party responsible for data processing on this website is:\n\nMedEsthec — Dipl. Arzt Awad Abuawad\nSeefeldstrasse 45, 8008 Zurich\nPhone: 044 244 09 90\nEmail: info@med-esthec.ch"
+        text: "The party responsible for data processing on this website is:\n\nMedEsthec — Dipl. Arzt Awad Abuawad\nSeefeldstrasse 187, 8008 Zurich\nPhone: 044 244 09 90\nEmail: info@med-esthec.ch"
       },
       {
         title: "2. Collection and Processing of Personal Data",
@@ -76,7 +75,7 @@ export default function PrivacyPage() {
       },
       {
         title: "5. Cookies",
-        text: "This website does not use tracking cookies. Only technically necessary cookies required for the operation of the website are used."
+        text: "This website uses tracking cookies (Google Analytics) only if you agree in the cookie notice; you can change your choice at any time via “Cookie settings” at the bottom of every page. Without your consent, the following applies: Only technically necessary cookies required for the operation of the website are used."
       },
       {
         title: "6. Server Log Files",

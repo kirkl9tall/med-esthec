@@ -148,7 +148,7 @@
 .career dd > * { display: block; }
 
 /* About */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 40px; border-radius: var(--radius-card); background: var(--c-deep); color: var(--c-white); text-align: center; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 40px; border-radius: var(--radius-card); background: var(--c-deep); color: var(--c-white); text-align: center; }
 .stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 26px 10px; }
 .stats dd { color: var(--c-petal); font: 400 2.2rem/1.2 var(--font-title); }
 .icon { font-size: 1.7rem; line-height: 1.4; }
@@ -203,7 +203,6 @@
 @media (max-width: 640px) {
   .cards, .cards.three { grid-template-columns: 1fr; }
   .checks { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: 1fr 1fr; }
   .career > div { grid-template-columns: 1fr; gap: 2px; }
   .treatments { grid-template-columns: 1fr; gap: 0; margin-top: 28px; text-align: left; }
   .treatments a { display: grid; grid-template-columns: 92px 1fr; gap: 24px; padding: 24px 0 24px 9px; border-bottom: 1px solid var(--c-line); }

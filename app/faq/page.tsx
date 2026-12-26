@@ -1,10 +1,9 @@
 "use client";
-import { useState } from "react";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { PageHero } from "@/components/page";
 import { BookingButton, Faq, Leaf, PhoneLink, Wrap } from "@/components/ui";
-import type { Lang } from "@/lib/site";
+import { useLang } from "@/lib/stored";
 import s from "@/components/page/page.module.css";
 
 const faqs = {
@@ -138,7 +137,7 @@ const faqCategories = {
 };
 
 export default function FAQPage() {
-  const [lang, setLang] = useState<Lang>("de");
+  const [lang, setLang] = useLang();
 
   const t = {
     de: { tag: "FAQ", title: "Häufig gestellte\nFragen", sub: "Haben Sie weitere Fragen? Rufen Sie uns an!", book: "Termin buchen" },

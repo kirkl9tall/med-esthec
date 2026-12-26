@@ -1,17 +1,17 @@
 "use client";
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import AppointmentForm from "@/components/AppointmentForm";
 import { BookingButton, ButtonLink, Card, Faq, Leaf, PhoneLink, Price, RingPhoto, RoundPhoto, Wrap } from "@/components/ui";
-import { EMAIL, type Lang } from "@/lib/site";
+import { EMAIL } from "@/lib/site";
 import { HOME, PHOTOS } from "./home-content";
+import { useLang } from "@/lib/stored";
 import s from "./home.module.css";
 
 export default function Home() {
-  const [lang, setLang] = useState<Lang>("de");
+  const [lang, setLang] = useLang();
   const t = HOME[lang];
 
   // The FAQ part is built from the same list that visitors see.

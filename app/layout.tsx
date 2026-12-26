@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Analytics from "@/components/Analytics";
 import CookieBanner from "@/components/CookieBanner";
 import ScrollToTop from "@/components/ScrollToTop";
 import { Figtree, Marcellus } from 'next/font/google';
-import Script from 'next/script';
 import "./globals.css";
 
 const marcellus = Marcellus({ subsets: ['latin'], weight: '400', variable: '--font-marcellus', display: 'swap' });
@@ -125,12 +125,6 @@ const jsonLd = {
     { "@type": "State", name: "Kanton Zürich" },
     { "@type": "Country", name: "Schweiz" },
   ],
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "47",
-    bestRating: "5",
-  },
 };
 
 const webSiteSchema = {
@@ -157,16 +151,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-QMNM0FK3DV" strategy="afterInteractive" />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-QMNM0FK3DV');
-          `}
-        </Script>
         {children}
+        <Analytics />
         <CookieBanner />
         <ScrollToTop />
       </body>

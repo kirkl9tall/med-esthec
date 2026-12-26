@@ -22,12 +22,17 @@ const CHECKS = [
   "✓ Zentrale Lage in Zürich Seefeld",
 ];
 
+/** Shows the parts between ** in bold. */
+const withBold = (text: string) =>
+  text.split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+
 export interface Treatment {
   slug: string;
   tag: string;
   title: string;
   intro: string;
   photo: PhotoSrc;
+  /** `lead` and `text` may contain **bold** parts. */
   about: { title?: string; lead: string; text: string };
   zones: { title: string; text?: string; items: TextItem[] };
   steps: { title: string; text?: string; items: TextItem[] };
@@ -74,8 +79,8 @@ export default function TreatmentPage({
         }
       >
         <h2>{about.title ?? "Was zeichnet die Behandlung bei MedEsthec in Zürich aus?"}</h2>
-        <p className={s.lead}>{about.lead}</p>
-        <p>{about.text}</p>
+        <p className={s.lead}>{withBold(about.lead)}</p>
+        <p>{withBold(about.text)}</p>
 
         <h2>{zones.title}</h2>
         <p>

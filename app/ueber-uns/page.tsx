@@ -7,7 +7,6 @@ const stats = [
   { value: "15+", label: "Jahre Erfahrung" },
   { value: "2", label: "Zürcher Standorte" },
   { value: "100%", label: "Minimal-invasiv" },
-  { value: "4.9 ★", label: "Patientenwertung" },
 ];
 
 const pillars = [

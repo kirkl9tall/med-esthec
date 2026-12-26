@@ -43,7 +43,7 @@ const jsonLd = {
   name: "Hyaluron Filler & Lippenunterspritzung Zürich Seefeld",
   alternateName: ["Lippen aufspritzen Seefeld", "Hyaluronsäure Zürich Seefeld", "Filler Unterspritzung Seefeld"],
   description:
-    "Ärztliche Faltenunterspritzung und Konturierung mit Premium-Hyaluronsäure an der Seefeldstrasse 187 im Zürcher Seefeld (Kreis 8). Lippenaufbau, Jawline, Wangenknochen und Nasolabialfalten durch Dipl. Arzt Awad Abuawad.",
+    "Ärztliche, sanfte Faltenglättung und Konturierung mit Premium-Hyaluronsäure an der Seefeldstrasse 187 im Zürcher Seefeld (Kreis 8). Lippenaufbau, Jawline, Wangenknochen und Nasolabialfalten durch Dipl. Arzt Awad Abuawad.",
   url: "https://www.med-esthec.ch/hyaluron-zuerich-seefeld",
   image: "https://www.med-esthec.ch/hyaluron.jpg",
   procedureType: "https://schema.org/NoninvasiveProcedure",

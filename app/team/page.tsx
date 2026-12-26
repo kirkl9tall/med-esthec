@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import { PageHero, Tags } from "@/components/page";
 import { BookingButton, Button, RingPhoto, Wrap } from "@/components/ui";
 import { roundPhoto, type PhotoSrc } from "@/lib/photos";
-import type { Lang } from "@/lib/site";
+import { useLang } from "@/lib/stored";
 import s from "@/components/page/page.module.css";
 
 type CvItem = { period: string; title: string; sub: string };
@@ -42,7 +42,7 @@ const teamMembers: TeamMember[] = [
 ];
 
 export default function TeamPage() {
-  const [lang, setLang] = useState<Lang>("de");
+  const [lang, setLang] = useLang();
   const [expanded, setExpanded] = useState<string | null>(null);
 
   const t = {

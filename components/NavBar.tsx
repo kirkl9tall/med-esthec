@@ -62,7 +62,6 @@ export default function NavBar({ lang, setLang }: { lang: Lang; setLang: (l: Lan
   // Screen readers need the language of the text that is shown.
   useEffect(() => {
     document.documentElement.lang = lang;
-    return () => { document.documentElement.lang = "de"; };
   }, [lang]);
 
   useEffect(() => {

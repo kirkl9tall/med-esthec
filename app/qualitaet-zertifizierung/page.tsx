@@ -1,11 +1,10 @@
 "use client";
-import { useState } from "react";
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { DataTable, PageHero, Tags } from "@/components/page";
 import { BookingButton, Card, Leaf, Wrap } from "@/components/ui";
-import type { Lang } from "@/lib/site";
+import { useLang } from "@/lib/stored";
 import s from "@/components/page/page.module.css";
 
 const TEXT = {
@@ -80,7 +79,7 @@ const PRODUCTS = [
 ];
 
 export default function QualitaetZertifizierungPage() {
-  const [lang, setLang] = useState<Lang>("de");
+  const [lang, setLang] = useLang();
 
   const t = TEXT[lang];
 

@@ -65,7 +65,7 @@ export const HOME: Record<Lang, HomeContent> = {
       title: "Behandlungen für Gesicht und Körper",
       more: "Alle Behandlungen ansehen",
       items: [
-        { slug: "falten", name: "Faltenbehandlung", text: "Faltenunterspritzung und Faltenglättung für ein erholtes, natürliches Aussehen. Die passende Methode besprechen wir persönlich.", price: "Preis nach Beratung" },
+        { slug: "falten", name: "Faltenbehandlung", text: "Sanfte Faltenglättung für ein erholtes, natürliches Aussehen. Die passende Methode besprechen wir persönlich.", price: "Preis nach Beratung" },
         { slug: "hyaluron", name: "Hyaluronsäure & Filler", text: "Natürliche Lippenunterspritzung, Wangenaufbau und Konturierung der Jawline.", price: "ab CHF 450.–" },
         { slug: "endolifting", name: "Endolifting Laserstraffung", text: "Subkutane Hautstraffung von Doppelkinn und Hals ohne Skalpell.", price: "ab CHF 1'400.–" },
         { slug: "prp", name: "PRP Vampir-Lifting", text: "Eigenbluttherapie bei Haarausfall und für einen frischen Teint.", price: "ab CHF 350.–" },

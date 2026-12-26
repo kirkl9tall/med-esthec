@@ -1,8 +1,10 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
 import { Wrap } from "@/components/ui";
 import MobileBar from "@/components/MobileBar";
 import type { Lang } from "@/lib/site";
+import { openCookieSettings } from "@/lib/stored";
 import s from "./Footer.module.css";
 
 const TEXT = {
@@ -14,6 +16,7 @@ const TEXT = {
     practice: "Praxis",
     network: "Jerumed Netzwerk",
     copy: "© 2026 MedEsthec Zürich. Alle Rechte vorbehalten.",
+    cookies: "Cookie-Einstellungen",
     treatmentLinks: [
       { label: "Faltenbehandlung", href: "/faltenbehandlung-zuerich" },
       { label: "Hyaluron Seefeld", href: "/hyaluron-zuerich-seefeld" },
@@ -43,6 +46,7 @@ const TEXT = {
     practice: "Clinic",
     network: "Jerumed network",
     copy: "© 2026 MedEsthec Zurich. All rights reserved.",
+    cookies: "Cookie settings",
     treatmentLinks: [
       { label: "Wrinkle treatment", href: "/faltenbehandlung-zuerich" },
       { label: "Hyaluron Seefeld", href: "/hyaluron-zuerich-seefeld" },
@@ -105,6 +109,7 @@ export default function Footer({ lang }: { lang: Lang }) {
         </Wrap>
         <Wrap className={s.legal}>
           <span>{t.copy}</span>
+          <button type="button" onClick={openCookieSettings}>{t.cookies}</button>
           <a href="https://jerumed-nexus.ch" target="_blank" rel="noopener noreferrer">Designed by Jerumed Nexus</a>
         </Wrap>
       </footer>

@@ -1,12 +1,12 @@
 "use client";
-import { Children, useState, type ReactNode } from "react";
+import { Children, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { BookingButton, Card, Leaf, Price, RingPhoto, RoundPhoto, Wrap } from "@/components/ui";
 import { PHOTOS, isWhole, roundPhoto, type PhotoSrc } from "@/lib/photos";
-import type { Lang } from "@/lib/site";
+import { useLang } from "@/lib/stored";
 import s from "./page.module.css";
 
 export interface TextItem { title: string; desc: string; price?: string }
@@ -14,7 +14,7 @@ export interface Fact { label: string; val: string }
 
 /** Menu, content and footer for a page whose content exists in German only. */
 export function GermanPage({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>("de");
+  const [lang, setLang] = useLang();
   return (
     <>
       <NavBar lang={lang} setLang={setLang} />

@@ -4,8 +4,9 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { PageHero } from "@/components/page";
 import { BookingButton, Button, Card, PhoneLink, Wrap } from "@/components/ui";
-import { EMAIL, type Lang } from "@/lib/site";
+import { EMAIL } from "@/lib/site";
 import f from "@/components/form.module.css";
+import { useLang } from "@/lib/stored";
 import s from "@/components/page/page.module.css";
 
 const EMAILJS_SERVICE  = "service_j9o8jnc";
@@ -60,7 +61,7 @@ const TEXT = {
 const REQUIRED = ["name", "email", "message"];
 
 export default function KontaktPage() {
-  const [lang, setLang] = useState<Lang>("de");
+  const [lang, setLang] = useLang();
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "required" | "failed">("idle");
   const [missing, setMissing] = useState<string[]>([]);
   const form = useRef<HTMLFormElement>(null);

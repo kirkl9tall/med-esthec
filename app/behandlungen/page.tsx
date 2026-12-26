@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import { PageHero } from "@/components/page";
 import { Price, RoundPhoto, Wrap } from "@/components/ui";
 import { roundPhoto, type PhotoSrc } from "@/lib/photos";
-import type { Lang } from "@/lib/site";
+import { useLang } from "@/lib/stored";
 import s from "@/components/page/page.module.css";
 
 interface ItemText { name: string; cat: string; price: string; note: string; desc: string; tags: string[] }
@@ -91,7 +91,7 @@ const TEXT = {
 };
 
 export default function BehandlungenPage() {
-  const [lang, setLang] = useState<Lang>("de");
+  const [lang, setLang] = useLang();
   const [filter, setFilter] = useState("all");
   const t = TEXT[lang];
   const shown = treatments.filter((item) => filter === "all" || item[lang].tags.includes(filter));
