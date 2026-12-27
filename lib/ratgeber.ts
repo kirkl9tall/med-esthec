@@ -60,9 +60,15 @@ function readArticle(file: string): Article {
   }
   if (date && !isDate(date)) stop(`"date" muss leer sein oder so aussehen: 2026-12-27. Gefunden: ${date}`);
   if (typeof data.draft !== "boolean") stop(`"draft" muss true oder false sein.`);
+  const reviewedBy = text("reviewedBy");
+  if (!data.draft) {
+    // Nothing goes online without a date and a medical review.
+    const missing = Object.entries({ date, reviewedBy }).filter(([, value]) => !value).map(([name]) => `"${name}"`);
+    if (missing.length) stop(`${missing.join(" und ")} fehlt. Bei draft: false müssen "date" und "reviewedBy" ausgefüllt sein.`);
+  }
   if (!content.trim()) stop("Der Text fehlt.");
 
-  return { ...required, date, reviewedBy: text("reviewedBy"), draft: data.draft, body: content };
+  return { ...required, date, reviewedBy, draft: data.draft, body: content };
 }
 
 /** All visible articles, newest first; articles without a date come last. */
