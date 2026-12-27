@@ -4,6 +4,7 @@ import { roundPhoto, type PhotoSrc } from "@/lib/photos";
 import {
   CardGrid, DoctorCard, FactsCard, GermanPage, PageBody, PageHero, SideBox, Steps, type Fact, type TextItem,
 } from ".";
+import RatgeberBox from "./RatgeberBox";
 import s from "./page.module.css";
 
 /* The page shows the first four, without the treatment it is about. */
@@ -75,6 +76,7 @@ export default function TreatmentPage({
                 <strong>Parkplätze:</strong> Weisse Zone direkt in der Seefeldstrasse
               </p>
             </SideBox>
+            <RatgeberBox treatment={slug} />
           </>
         }
       >

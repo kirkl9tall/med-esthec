@@ -40,6 +40,13 @@
   color: inherit; font: 600 1.0625rem/1 var(--font-text); cursor: pointer;
 }
 
+/* Seven links instead of six (with "Ratgeber"): closer together on small laptops */
+@media (min-width: 1121px) and (max-width: 1240px) {
+  .nav:has(> :nth-child(8)) { gap: 18px; }
+}
+@media (min-width: 1121px) and (max-width: 1160px) {
+  .nav:has(> :nth-child(8)) { gap: 13px; }
+}
 @media (max-width: 1120px) {
   .menuBtn { display: block; }
   .nav {

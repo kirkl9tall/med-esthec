@@ -24,10 +24,16 @@ export function GermanPage({ children }: { children: ReactNode }) {
   );
 }
 
-export function Crumbs({ current }: { current: string }) {
+interface CrumbsProps {
+  current: string;
+  /** Page between the home page and this one; null if there is none */
+  parent?: { label: string; href: string } | null;
+}
+
+export function Crumbs({ current, parent = { label: "Behandlungen", href: "/behandlungen" } }: CrumbsProps) {
   return (
     <nav className={s.crumbs} aria-label="Breadcrumb">
-      <Link href="/">Startseite</Link> / <Link href="/behandlungen">Behandlungen</Link> / <span aria-current="page">{current}</span>
+      <Link href="/">Startseite</Link> / {parent && <><Link href={parent.href}>{parent.label}</Link> / </>}<span aria-current="page">{current}</span>
     </nav>
   );
 }

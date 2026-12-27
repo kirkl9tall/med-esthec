@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Analytics from "@/components/Analytics";
 import CookieBanner from "@/components/CookieBanner";
+import { RatgeberProvider } from "@/components/RatgeberProvider";
 import ScrollToTop from "@/components/ScrollToTop";
+import { getArticles } from "@/lib/ratgeber";
 import { Figtree, Marcellus } from 'next/font/google';
 import "./globals.css";
 
@@ -151,7 +153,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        {children}
+        <RatgeberProvider hasArticles={getArticles().length > 0}>{children}</RatgeberProvider>
         <Analytics />
         <CookieBanner />
         <ScrollToTop />

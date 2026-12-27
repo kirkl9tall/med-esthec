@@ -1,0 +1,20 @@
+/* Parts that only articles have; everything else comes from page.module.css */
+.meta { display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: 500; }
+.price { color: var(--c-rose); font-weight: 600; white-space: nowrap; }
+.question { margin-top: 32px; font-size: 1.32rem; }
+.question + p { max-width: 70ch; margin-top: 6px; }
+h2 + .question { margin-top: 22px; }
+
+.steps { max-width: 70ch; margin-top: 28px; list-style: none; counter-reset: step; }
+.steps li { position: relative; min-height: 48px; padding: 9px 0 0 68px; counter-increment: step; }
+.steps li + li { margin-top: 20px; }
+.steps li::before {
+  content: counter(step); position: absolute; top: 0; left: 0; display: grid; place-items: center;
+  width: 48px; height: 48px; border-radius: 50%; background: var(--c-green); color: var(--c-white);
+  font: 400 1.15rem/1 var(--font-title);
+}
+
+.table td:first-child { font-weight: 600; }
+.table a { overflow-wrap: anywhere; }
+.buttons { display: grid; gap: 12px; margin-top: 20px; }
+.buttons > * { width: 100%; }
