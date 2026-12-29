@@ -1,0 +1,69 @@
+.wrap { width: var(--page); margin-inline: auto; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 28px; border: 0; border-radius: var(--radius-pill);
+  background: var(--c-green); color: var(--c-white);
+  font: 600 1.0625rem/1.2 var(--font-text); text-align: center; text-decoration: none;
+  cursor: pointer; transition: background-color 0.2s, color 0.2s;
+}
+.btn:hover { background: var(--c-green-hover); }
+.btn:disabled { opacity: 0.7; cursor: wait; }
+.btn.alt { background: transparent; color: var(--c-deep); box-shadow: inset 0 0 0 1.5px var(--c-green); }
+.btn.alt:hover { background: var(--c-green); color: var(--c-white); }
+.btn.small { min-height: 44px; padding: 0 20px; font-size: 0.95rem; }
+.btn.full { width: 100%; }
+
+/* Cards */
+.card { border-radius: var(--radius-card); padding: 32px; }
+.card.sage { background: var(--c-sage); }
+.card.white { background: var(--c-white); color: var(--c-ink); }
+
+.price { color: var(--c-rose); font-weight: 600; font-size: 1.08rem; }
+
+/* Leaf branch: position and size come from the place that uses it */
+.leaf { fill: var(--leaf, var(--c-green)); pointer-events: none; }
+.leaf .stem { fill: none; stroke: var(--leaf, var(--c-green)); stroke-width: 3; stroke-linecap: round; }
+
+/* Main photo inside the circle of the logo */
+.ringPhoto { position: relative; aspect-ratio: 1; padding: 7%; }
+.ringPhoto img {
+  display: block; width: 100%; height: 100%; border-radius: 50%;
+  background: var(--c-white); object-fit: cover; object-position: 50% 0;
+}
+.ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-linecap: round; }
+.ring path {
+  stroke: var(--c-green); stroke-width: 13; stroke-dasharray: 1;
+  animation: draw 1.6s 0.2s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.ring path + path { stroke: var(--c-rose); stroke-width: 8; animation-delay: 0.9s; }
+.ringLeaf { position: absolute; width: 38%; right: -7%; bottom: -6%; rotate: 8deg; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (max-width: 900px) { .ringLeaf { width: 34%; right: -4%; } }
+
+/* Round treatment photo */
+.round {
+  display: block; aspect-ratio: 1; height: auto; border-radius: 50%; object-fit: cover;
+  outline: 2px solid var(--c-sage-line); outline-offset: 9px;
+  transition: outline-color 0.25s, outline-offset 0.25s;
+}
+a:hover .round, a:focus-visible .round { outline-color: var(--c-green); outline-offset: 4px; }
+
+/* FAQ */
+.faq details { border-bottom: 1px solid var(--c-line); }
+.faq summary {
+  display: flex; justify-content: space-between; gap: 24px; padding: 22px 0;
+  font: 400 1.3rem/1.35 var(--font-title); list-style: none; cursor: pointer;
+}
+.faq summary h3 { font: inherit; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; flex: none; width: 14px; height: 14px; margin-top: 0.35em; color: var(--c-rose);
+  background:
+    linear-gradient(currentColor, currentColor) 50% / 14px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) 50% / 2px 14px no-repeat;
+  transition: transform 0.2s;
+}
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 40px 26px 0; text-wrap: pretty; }

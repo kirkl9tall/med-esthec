@@ -1,11 +1,14 @@
 "use client";
-import { useState } from "react";
 import Link from "next/link";
-import NavBar, { Lang } from "@/components/NavBar";
+import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import { PageHero } from "@/components/page";
+import { Wrap } from "@/components/ui";
+import { useLang } from "@/lib/stored";
+import s from "@/components/page/page.module.css";
 
 export default function PrivacyPage() {
-  const [lang, setLang] = useState<Lang>("de");
+  const [lang, setLang] = useLang();
 
   const de = {
     tag: "Rechtliche Informationen",
@@ -29,7 +32,7 @@ export default function PrivacyPage() {
       },
       {
         title: "5. Cookies",
-        text: "Diese Website verwendet keine Tracking-Cookies. Es werden ausschliesslich technisch notwendige Cookies verwendet, die für den Betrieb der Website erforderlich sind."
+        text: "Diese Website verwendet Tracking-Cookies (Google Analytics) nur, wenn Sie im Cookie-Hinweis zustimmen; Ihre Wahl können Sie jederzeit unten auf jeder Seite über «Cookie-Einstellungen» ändern. Ohne Ihre Zustimmung gilt: Es werden ausschliesslich technisch notwendige Cookies verwendet, die für den Betrieb der Website erforderlich sind."
       },
       {
         title: "6. Server-Logfiles",
@@ -56,7 +59,7 @@ export default function PrivacyPage() {
     sections: [
       {
         title: "1. Data Controller",
-        text: "The party responsible for data processing on this website is:\n\nMedEsthec — Dipl. Arzt Awad Abuawad\nSeefeldstrasse 45, 8008 Zurich\nPhone: 044 244 09 90\nEmail: info@med-esthec.ch"
+        text: "The party responsible for data processing on this website is:\n\nMedEsthec — Dipl. Arzt Awad Abuawad\nSeefeldstrasse 187, 8008 Zurich\nPhone: 044 244 09 90\nEmail: info@med-esthec.ch"
       },
       {
         title: "2. Collection and Processing of Personal Data",
@@ -72,7 +75,7 @@ export default function PrivacyPage() {
       },
       {
         title: "5. Cookies",
-        text: "This website does not use tracking cookies. Only technically necessary cookies required for the operation of the website are used."
+        text: "This website uses tracking cookies (Google Analytics) only if you agree in the cookie notice; you can change your choice at any time via “Cookie settings” at the bottom of every page. Without your consent, the following applies: Only technically necessary cookies required for the operation of the website are used."
       },
       {
         title: "6. Server Log Files",
@@ -97,48 +100,22 @@ export default function PrivacyPage() {
 
   return (
     <>
-      <style>{`
-        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-        :root{--beige:#f5f0e8;--rosedark:#b87060;--sage:#4a5e4a;--sage2:#3a4e3a;--cream:#faf8f4;--text:#444;--muted:#888;--border:#ddd6cc;}
-        body{font-family:var(--font-dm-sans),sans-serif;color:var(--text);background:var(--cream);font-weight:300;line-height:1.6;}
-        .page-hero{background:var(--beige);padding:80px 80px 60px;border-bottom:1px solid var(--border);}
-        .page-hero-inner{max-width:900px;margin:0 auto;}
-        .sec-tag{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--rosedark);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
-        .sec-tag::before{content:'';width:28px;height:1px;background:var(--rosedark);}
-        h1{font-family:var(--font-dm-serif),serif;font-size:clamp(36px,4vw,60px);color:var(--sage2);font-weight:400;line-height:1.1;}
-        .content{max-width:900px;margin:0 auto;padding:80px;}
-        .block{margin-bottom:48px;}
-        h2{font-family:var(--font-dm-serif),serif;font-size:22px;color:var(--sage2);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);}
-        p{font-size:15px;line-height:1.9;color:#555;white-space:pre-line;}
-        a{color:var(--rosedark);text-decoration:none;}
-        a:hover{text-decoration:underline;}
-        @media(max-width:768px){.page-hero,.content{padding:40px 24px;}}
-      `}</style>
-
       <NavBar lang={lang} setLang={setLang} />
-
-      <div className="page-hero">
-        <div className="page-hero-inner">
-          <div className="sec-tag">{t.tag}</div>
-          <h1>{t.title}</h1>
-        </div>
-      </div>
-
-      <div className="content">
-        {t.sections.map(s => (
-          <div className="block" key={s.title}>
-            <h2>{s.title}</h2>
-            <p>{s.text}</p>
-          </div>
-        ))}
-        <p style={{fontSize:13,color:"var(--muted)",marginTop:32}}>
-          <Link href="/impressum">{lang === "de" ? "→ Impressum" : "→ Legal Notice"}</Link>
-        </p>
-      </div>
-
+      <main>
+        <PageHero tag={t.tag} title={t.title} />
+        <Wrap className={`${s.section} ${s.narrow}`}>
+          {t.sections.map((section) => (
+            <section className={s.block} key={section.title}>
+              <h2>{section.title}</h2>
+              <p>{section.text}</p>
+            </section>
+          ))}
+          <p className={s.links}>
+            <Link href="/impressum">{lang === "de" ? "→ Impressum" : "→ Legal Notice"}</Link>
+          </p>
+        </Wrap>
+      </main>
       <Footer lang={lang} />
     </>
   );
 }
-
-

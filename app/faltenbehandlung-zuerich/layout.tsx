@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     "Faltenbehandlung in Zürich Seefeld: Sanfte Faltenglättung mit Hyaluron-Fillern für natürliche Frische ab CHF 450.– bei Dipl. Arzt Abuawad.",
   keywords: [
     "Faltenbehandlung Zürich",
-    "Faltenunterspritzung Zürich",
+    "Sanfte Faltenglättung Zürich",
     "Faltenbehandlung Seefeld",
     "Falten behandeln ohne OP Zürich",
     "Faltenglättung Zürich",
@@ -30,7 +30,7 @@ const jsonLd = {
   "@type": "MedicalProcedure",
   "@id": "https://www.med-esthec.ch/faltenbehandlung-zuerich#procedure",
   name: "Faltenbehandlung Zürich",
-  alternateName: ["Faltenunterspritzung Seefeld", "Faltenglättung ohne OP Zürich"],
+  alternateName: ["Sanfte Faltenglättung Seefeld", "Faltenglättung ohne OP Zürich"],
   description: "Ärztliche Faltenbehandlung mit Hyaluronsäure für natürliche Frische und sanfte Faltenglättung.",
   url: "https://www.med-esthec.ch/faltenbehandlung-zuerich",
   procedureType: "https://schema.org/NoninvasiveProcedure",

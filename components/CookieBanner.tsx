@@ -1,95 +1,69 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Button } from "@/components/ui";
+import { onOpenCookieSettings, setConsent, useConsent, useLang, type Consent } from "@/lib/stored";
+import s from "./CookieBanner.module.css";
+
+const TEXT = {
+  de: {
+    label: "Cookie-Einstellungen",
+    title: "Datenschutz & Cookies",
+    text: "Diese Website verwendet technisch notwendige Cookies für den Betrieb der Seite. Mit Ihrer Zustimmung verwenden wir zusätzlich Google Analytics, um die Nutzung der Website zu messen. Mit Klick auf «Akzeptieren» stimmen Sie der Verwendung von Google Analytics zu. Weitere Informationen finden Sie in unserer",
+    privacy: "Datenschutzerklärung",
+    accept: "Akzeptieren",
+    decline: "Nur notwendige",
+  },
+  en: {
+    label: "Cookie settings",
+    title: "Privacy & cookies",
+    text: "This website uses technically necessary cookies to run the site. With your consent, we also use Google Analytics to measure how the website is used. By clicking “Accept”, you agree to the use of Google Analytics. You can find more information in our",
+    privacy: "privacy policy",
+    accept: "Accept",
+    decline: "Only necessary",
+  },
+};
+
+// The banner blocks the page, so keyboard users must start inside it.
+const focusOnOpen = (el: HTMLDivElement | null) => el?.focus({ preventScroll: true });
 
 export default function CookieBanner() {
-  const [visible, setVisible] = useState(false);
+  const [lang] = useLang();
+  const t = TEXT[lang];
+  const consent = useConsent();
+  const [reopened, setReopened] = useState(false);
+  const opener = useRef<Element | null>(null);
 
-  useEffect(() => {
-    const consent = localStorage.getItem("cookie-consent");
-    if (!consent) setVisible(true);
-  }, []);
+  useEffect(() => onOpenCookieSettings(() => {
+    opener.current = document.activeElement;
+    setReopened(true);
+  }), []);
 
-  const accept = () => {
-    localStorage.setItem("cookie-consent", "accepted");
-    setVisible(false);
+  const close = () => {
+    setReopened(false);
+    if (opener.current instanceof HTMLElement) opener.current.focus();
   };
-
-  const decline = () => {
-    localStorage.setItem("cookie-consent", "declined");
-    setVisible(false);
+  const choose = (choice: Consent) => {
+    setConsent(choice);
+    close();
   };
+  // Without a choice, only what is necessary is allowed. An earlier choice stays as it is.
+  const dismiss = () => (consent ? close() : choose("declined"));
 
-  if (!visible) return null;
+  if (consent && !reopened) return null;
 
   return (
     <>
-      <style>{`
-        .cookie-overlay {
-          position: fixed; inset: 0; background: rgba(0,0,0,0.35);
-          z-index: 999; backdrop-filter: blur(2px);
-        }
-        .cookie-banner {
-          position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
-          z-index: 1000; background: white; border-radius: 4px;
-          box-shadow: 0 16px 64px rgba(0,0,0,0.18);
-          padding: 36px 40px; max-width: 620px; width: calc(100% - 48px);
-          display: flex; flex-direction: column; gap: 20px;
-        }
-        .cookie-top { display: flex; align-items: flex-start; gap: 16px; }
-        .cookie-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
-        .cookie-title {
-          font-family: 'DM Serif Display', serif; font-size: 20px;
-          color: #3a4e3a; margin-bottom: 8px;
-        }
-        .cookie-text { font-size: 13px; color: #666; line-height: 1.7; }
-        .cookie-text a { color: #9f5344; text-decoration: none; }
-        .cookie-text a:hover { text-decoration: underline; }
-        .cookie-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-        .cookie-accept {
-          padding: 12px 28px; background: #4a5e4a; color: white;
-          border: none; border-radius: 2px; font-size: 12px;
-          letter-spacing: 0.12em; text-transform: uppercase;
-          cursor: pointer; font-family: 'DM Sans', sans-serif;
-          font-weight: 500; transition: background 0.2s;
-        }
-        .cookie-accept:hover { background: #b87060; }
-        .cookie-decline {
-          padding: 12px 28px; background: none; color: #888;
-          border: 1px solid #ddd6cc; border-radius: 2px; font-size: 12px;
-          letter-spacing: 0.12em; text-transform: uppercase;
-          cursor: pointer; font-family: 'DM Sans', sans-serif;
-          transition: all 0.2s;
-        }
-        .cookie-decline:hover { border-color: #888; color: #444; }
-        @media (max-width: 600px) {
-          .cookie-banner { padding: 24px; bottom: 16px; }
-          .cookie-btns { flex-direction: column; }
-          .cookie-accept, .cookie-decline { width: 100%; text-align: center; }
-        }
-      `}</style>
-
-      <div className="cookie-overlay" onClick={decline} />
-      <div className="cookie-banner" role="dialog" aria-label="Cookie-Einstellungen">
-        <div className="cookie-top">
-          <div className="cookie-icon">🍪</div>
-          <div>
-            <div className="cookie-title">Datenschutz & Cookies</div>
-            <p className="cookie-text">
-              Diese Website verwendet technisch notwendige Cookies für den Betrieb der Seite.
-              Mit Klick auf «Akzeptieren» stimmen Sie der Verwendung zu.
-              Weitere Informationen finden Sie in unserer{" "}
-              <Link href="/privacy">Datenschutzerklärung</Link>.
-            </p>
-          </div>
-        </div>
-        <div className="cookie-btns">
-          <button className="cookie-accept" onClick={accept}>
-            Akzeptieren
-          </button>
-          <button className="cookie-decline" onClick={decline}>
-            Nur notwendige
-          </button>
+      <div className={s.overlay} onClick={dismiss} />
+      <div className={s.banner} role="dialog" aria-label={t.label} tabIndex={-1} ref={focusOnOpen}
+        onKeyDown={(e) => { if (e.key === "Escape") dismiss(); }}>
+        <h2>{t.title}</h2>
+        <p>
+          {t.text} <Link href="/privacy">{t.privacy}</Link>.
+        </p>
+        <div className={s.actions}>
+          <Button type="button" onClick={() => choose("accepted")}>{t.accept}</Button>
+          <Button type="button" onClick={() => choose("declined")}>{t.decline}</Button>
         </div>
       </div>
     </>

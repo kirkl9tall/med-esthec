@@ -68,7 +68,7 @@ const jsonLd = {
     "@type": "Physician",
     "@id": "https://www.med-esthec.ch/#dr-awad-abuawad",
     name: "Dipl. Arzt Awad Abuawad",
-    jobTitle: "Praxisleitung & Facharzt für Allgemeinmedizin FMH, Ästhetische Medizin",
+    jobTitle: "Praxisleitung & Praktischer Arzt, Ästhetische Medizin",
   },
   offers: [
     { "@type": "Offer", name: "Endolifting Doppelkinn Straffung", price: "1400", priceCurrency: "CHF" },

@@ -2,11 +2,11 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Unser Team — Dipl. Arzt Awad Abuawad | MedEsthec",
-  description: "Unser Team bei MedEsthec Zürich: Dipl. Arzt Awad Abuawad (Praxisleitung & Allgemeinmedizin FMH) für sichere & natürliche Ästhetik.",
+  description: "Unser Team bei MedEsthec Zürich: Dipl. Arzt Awad Abuawad (Praxisleitung & Praktischer Arzt) für sichere & natürliche Ästhetik.",
   keywords: [
-    "Dr. Awad Abuawad", "Awad Abuawad", "Abuawad Awad", "Dr. Abuawad", "Dr Abu Awad", "Abu Awad",
+    "Dipl. Arzt Awad Abuawad", "Awad Abuawad", "Abuawad Awad", "Abu Awad",
     "MedEsthec Team", "Ästhetische Medizin Arzt Zürich", "Arzt ästhetische Behandlungen Zürich",
-    "Praxisleitung MedEsthec", "Ästhetik Spezialist Zürich",
+    "Praxisleitung MedEsthec",
     "Über uns MedEsthec", "Ärzte MedEsthec Zürich",
   ],
   alternates: {
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Team — Dipl. Arzt Awad Abuawad | MedEsthec Zürich",
-    description: "Unser Team: Dipl. Arzt Awad Abuawad — Experte für ästhetische Medizin in Zürich. Jetzt Termin buchen.",
+    description: "Unser Team: Dipl. Arzt Awad Abuawad — Praktischer Arzt, ästhetische Medizin in Zürich. Jetzt Termin buchen.",
     url: "https://www.med-esthec.ch/team",
   },
 };
@@ -24,9 +24,9 @@ const abuawadSchema = {
   "@type": "Physician",
   "@id": "https://www.med-esthec.ch/team#abuawad",
   name: "Awad Abuawad",
-  alternateName: ["Dr. Awad Abuawad", "Abuawad Awad", "Dr. Abuawad", "Abu Awad", "Dr. Abu Awad"],
-  jobTitle: "Praxisleitung & Allgemeinmedizin FMH",
-  description: "Praxisleiter und Allgemeinmediziner mit eidgenössischem Diplom. Spezialisiert auf ästhetische Medizin in Zürich. Sprachen: Deutsch, Arabisch.",
+  alternateName: ["Abuawad Awad", "Abu Awad"],
+  jobTitle: "Praxisleitung & Praktischer Arzt",
+  description: "Praxisleiter und Praktischer Arzt. Ästhetische Medizin in Zürich. Sprachen: Deutsch, Arabisch.",
   url: "https://www.med-esthec.ch/team",
   image: "https://www.med-esthec.ch/doc2.webp",
   worksFor: {

@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
+import Analytics from "@/components/Analytics";
 import CookieBanner from "@/components/CookieBanner";
 import ScrollToTop from "@/components/ScrollToTop";
-import FloatingAppointmentBar from "@/components/FloatingAppointmentBar";
-import { DM_Sans, DM_Serif_Display, Cormorant_Garamond } from 'next/font/google';
-import Script from 'next/script';
+import { Figtree, Marcellus } from 'next/font/google';
 import "./globals.css";
 
-const dmSans = DM_Sans({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-dm-sans', display: 'swap' });
-const dmSerif = DM_Serif_Display({ subsets: ['latin'], weight: ['400'], style: ['normal', 'italic'], variable: '--font-dm-serif', display: 'swap' });
-const cormorant = Cormorant_Garamond({ subsets: ['latin'], weight: ['300', '400'], style: ['normal', 'italic'], variable: '--font-cormorant', display: 'swap' });
+const marcellus = Marcellus({ subsets: ['latin'], weight: '400', variable: '--font-marcellus', display: 'swap' });
+const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree', display: 'swap' });
 
 export const metadata: Metadata = {
   title: {
@@ -94,7 +92,7 @@ const jsonLd = {
     "@type": "Physician",
     "@id": "https://www.med-esthec.ch/#dr-awad-abuawad",
     name: "Dipl. Arzt Awad Abuawad",
-    alternateName: ["Awad Abuawad", "Abuawad Awad", "Dr. Abuawad"],
+    alternateName: ["Awad Abuawad", "Abuawad Awad"],
     jobTitle: "Praxisleitung & Ästhetische Medizin",
     worksFor: { "@id": "https://www.med-esthec.ch/#clinic" },
   },
@@ -127,12 +125,6 @@ const jsonLd = {
     { "@type": "State", name: "Kanton Zürich" },
     { "@type": "Country", name: "Schweiz" },
   ],
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "47",
-    bestRating: "5",
-  },
 };
 
 const webSiteSchema = {
@@ -147,7 +139,7 @@ const webSiteSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" className={`${dmSans.variable} ${dmSerif.variable} ${cormorant.variable}`}>
+    <html lang="de" data-scroll-behavior="smooth" className={`${marcellus.variable} ${figtree.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -159,19 +151,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-QMNM0FK3DV" strategy="afterInteractive" />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-QMNM0FK3DV');
-          `}
-        </Script>
         {children}
+        <Analytics />
         <CookieBanner />
         <ScrollToTop />
-        <FloatingAppointmentBar />
       </body>
     </html>
   );

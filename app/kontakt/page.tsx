@@ -1,38 +1,89 @@
 "use client";
-import { useState, useRef } from "react";
-import NavBar, { Lang } from "@/components/NavBar";
+import { useRef, useState, type FormEvent } from "react";
+import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import { PageHero } from "@/components/page";
+import { BookingButton, Button, Card, PhoneLink, Wrap } from "@/components/ui";
+import { EMAIL } from "@/lib/site";
+import f from "@/components/form.module.css";
+import { useLang } from "@/lib/stored";
+import s from "@/components/page/page.module.css";
 
 const EMAILJS_SERVICE  = "service_j9o8jnc";
 const EMAILJS_TEMPLATE = "template_fbt5c4c";
 const EMAILJS_KEY      = "B_fJZKVRIM0c9S-mA";
 
+const TEXT = {
+  de: {
+    tag: "Kontakt",
+    title: "Zögern Sie nicht\nuns zu schreiben",
+    formTitle: "Nachricht senden",
+    required: "Bitte füllen Sie alle Pflichtfelder aus.",
+    failed: "Fehler beim Senden. Bitte versuchen Sie es erneut.",
+    success: "✓ Nachricht erfolgreich gesendet!",
+    sending: "Wird gesendet...",
+    fields: { name: "Vollständiger Name", email: "E-Mail Adresse", phone: "Telefonnummer", subject: "Betreff", message: "Ihre Nachricht", send: "Nachricht senden", sent: "✓ Nachricht gesendet!" },
+    infoTitle: "Praxis Infos",
+    hours: "Sprechzeiten",
+    hoursVal: "Seefeld (Hauptstandort):\nMi. und Fr.: 14–18 Uhr\nSa.: 10–13 & 14–18 Uhr\n\nAltstetten (Zweitstandort):\nSprechstunden nach Vereinbarung",
+    address: "Adressen",
+    addressVal: "Seefeldstrasse 187\n8008 Zürich, Schweiz",
+    address2Val: "Badenerstrasse 621\nCH-8048 Zürich, Schweiz (nach Vereinbarung)",
+    address2Label: "Hausarztpraxis Altstetten",
+    directions: "Route planen →",
+    bookTitle: "Termin buchen",
+    bookText: "Buchen Sie Ihren Termin bequem online.",
+    bookBtn: "Online buchen",
+  },
+  en: {
+    tag: "Contact",
+    title: "Don't hesitate\nto write to us",
+    formTitle: "Send a message",
+    required: "Please fill in all required fields.",
+    failed: "Error sending message. Please try again.",
+    success: "✓ Message sent successfully!",
+    sending: "Sending...",
+    fields: { name: "Full name", email: "Email address", phone: "Phone number", subject: "Subject", message: "Your message", send: "Send message", sent: "✓ Message sent!" },
+    infoTitle: "Practice Info",
+    hours: "Opening hours",
+    hoursVal: "Seefeld (Main Clinic):\nWed. and Fri.: 2–6 PM\nSat.: 10–1 & 2–6 PM\n\nAltstetten (Branch):\nConsultations by appointment",
+    address: "Locations",
+    addressVal: "Seefeldstrasse 187\n8008 Zürich, Switzerland",
+    address2Val: "Badenerstrasse 621\nCH-8048 Zürich, Switzerland (by appointment)",
+    address2Label: "Hausarztpraxis Altstetten",
+    directions: "Get directions →",
+    bookTitle: "Book appointment",
+    bookText: "Conveniently book your appointment online.",
+    bookBtn: "Book online",
+  },
+};
+
+const REQUIRED = ["name", "email", "message"];
+
 export default function KontaktPage() {
-  const [lang, setLang] = useState<Lang>("de");
-  const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [error, setError] = useState("");
+  const [lang, setLang] = useLang();
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "required" | "failed">("idle");
+  const [missing, setMissing] = useState<string[]>([]);
+  const form = useRef<HTMLFormElement>(null);
+  const t = TEXT[lang];
 
-  const nameRef    = useRef<HTMLInputElement>(null);
-  const emailRef   = useRef<HTMLInputElement>(null);
-  const phoneRef   = useRef<HTMLInputElement>(null);
-  const subjectRef = useRef<HTMLInputElement>(null);
-  const messageRef = useRef<HTMLTextAreaElement>(null);
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === "sending" || !form.current) return;
 
-  const handleSubmit = async () => {
-    setError("");
-    const name    = nameRef.current?.value.trim() ?? "";
-    const email   = emailRef.current?.value.trim() ?? "";
-    const phone   = phoneRef.current?.value.trim() ?? "";
-    const subject = subjectRef.current?.value.trim() ?? "";
-    const message = messageRef.current?.value.trim() ?? "";
+    const data = new FormData(form.current);
+    const [name, email, phone, subject, message] =
+      ["name", "email", "phone", "subject", "message"].map((key) => String(data.get(key) ?? "").trim());
 
-    if (!name || !email || !message) {
-      setError(lang === "de" ? "Bitte füllen Sie alle Pflichtfelder aus." : "Please fill in all required fields.");
+    const empty = REQUIRED.filter((key) => !String(data.get(key) ?? "").trim());
+    setMissing(empty);
+    if (empty.length) {
+      setStatus("required");
+      (form.current.elements.namedItem(empty[0]) as HTMLElement).focus();
       return;
     }
 
-    setSending(true);
+    setStatus("sending");
     try {
       const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
         method: "POST",
@@ -44,198 +95,86 @@ export default function KontaktPage() {
           template_params: { from_name: name, from_email: email, phone, subject, message, email },
         }),
       });
-      if (res.ok) {
-        setSent(true);
-        [nameRef, emailRef, phoneRef, subjectRef].forEach(r => { if (r.current) r.current.value = ""; });
-        if (messageRef.current) messageRef.current.value = "";
-      } else { throw new Error("Send failed"); }
+      if (!res.ok) throw new Error("Send failed");
+      setStatus("sent");
+      form.current?.reset();
     } catch {
-      setError(lang === "de" ? "Fehler beim Senden. Bitte versuchen Sie es erneut." : "Error sending message. Please try again.");
+      setStatus("failed");
     }
-    setSending(false);
   };
 
-  const t = {
-    de: {
-      tag: "Kontakt",
-      title: "Zögern Sie nicht\nuns zu schreiben",
-      formTitle: "Nachricht senden",
-      fields: { name: "Vollständiger Name", email: "E-Mail Adresse", phone: "Telefonnummer", subject: "Betreff", message: "Ihre Nachricht", send: "Nachricht senden", sent: "✓ Nachricht gesendet!" },
-      infoTitle: "Praxis Infos",
-      hours: "Sprechzeiten",
-      hoursVal: "Seefeld (Hauptstandort):\nMi. und Fr.: 14–18 Uhr\nSa.: 10–13 & 14–18 Uhr\n\nAltstetten (Zweitstandort):\nSprechstunden nach Vereinbarung",
-      address: "Adressen",
-      addressVal: "Seefeldstrasse 187\n8008 Zürich, Schweiz",
-      address2Val: "Badenerstrasse 621\nCH-8048 Zürich, Schweiz (nach Vereinbarung)",
-      address2Label: "Hausarztpraxis Altstetten",
-      directions: "Route planen →",
-      bookTitle: "Termin buchen",
-      bookText: "Buchen Sie Ihren Termin bequem online.",
-      bookBtn: "Online buchen",
-    },
-    en: {
-      tag: "Contact",
-      title: "Don't hesitate\nto write to us",
-      formTitle: "Send a message",
-      fields: { name: "Full name", email: "Email address", phone: "Phone number", subject: "Subject", message: "Your message", send: "Send message", sent: "✓ Message sent!" },
-      infoTitle: "Practice Info",
-      hours: "Opening hours",
-      hoursVal: "Seefeld (Main Clinic):\nWed. and Fri.: 2–6 PM\nSat.: 10–1 & 2–6 PM\n\nAltstetten (Branch):\nConsultations by appointment",
-      address: "Locations",
-      addressVal: "Seefeldstrasse 187\n8008 Zürich, Switzerland",
-      address2Val: "Badenerstrasse 621\nCH-8048 Zürich, Switzerland (by appointment)",
-      address2Label: "Hausarztpraxis Altstetten",
-      directions: "Get directions →",
-      bookTitle: "Book appointment",
-      bookText: "Conveniently book your appointment online.",
-      bookBtn: "Book online",
-    },
-  }[lang];
+  const required = (name: string) => ({
+    name,
+    required: true,
+    "aria-invalid": missing.includes(name) || undefined,
+    "aria-describedby": missing.includes(name) ? "form-status" : undefined,
+  });
+  const problem = status === "required" || status === "failed";
 
+  // method="post": if the form is sent before the script has loaded, no personal data ends up in the address.
   return (
     <>
-      <style>{`
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        :root {
-          --beige: #f5f0e8; --rose: #e8c4b8; --rosedark: #b87060;
-          --sage: #4a5e4a; --sage2: #3a4e3a; --cream: #faf8f4;
-          --dark: #2a2a2a; --text: #444; --muted: #888; --border: #ddd6cc;
-        }
-        body { font-family: var(--font-dm-sans), sans-serif; color: var(--text); background: var(--cream); font-weight: 300; }
-        input:focus, textarea:focus { border-color: var(--rosedark) !important; outline: none; }
-
-        .k-hero { background: var(--beige); padding: 80px 80px 60px; }
-        .k-hero-inner { max-width: 1280px; margin: 0 auto; }
-        .k-tag { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rosedark); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
-        .k-tag-line { width: 28px; height: 1px; background: var(--rosedark); display: inline-block; flex-shrink: 0; }
-
-        .k-body { padding: 80px 80px 100px; }
-        .k-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; }
-
-        .k-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 0; }
-        .k-field { width: 100%; padding: 13px 16px; border: 1px solid var(--border); background: white; font-family: var(--font-dm-sans), sans-serif; font-size: 13px; color: var(--dark); border-radius: 2px; margin-bottom: 14px; display: block; }
-        .k-textarea { width: 100%; padding: 13px 16px; border: 1px solid var(--border); background: white; font-family: var(--font-dm-sans), sans-serif; font-size: 13px; color: var(--dark); border-radius: 2px; margin-bottom: 14px; display: block; height: 140px; resize: vertical; }
-
-        .k-info-item { padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
-        .k-info-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rosedark); margin-bottom: 6px; }
-        .k-info-link { font-size: 16px; color: var(--sage2); text-decoration: none; font-family: var(--font-dm-serif), serif; }
-        .k-info-link:hover { color: var(--rosedark); }
-
-        .k-map { margin-bottom: 32px; border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
-        .k-book-cta { background: var(--beige); padding: 28px; border-radius: 4px; }
-
-        .k-send-btn { padding: 14px 40px; color: white; border: none; font-family: inherit; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; border-radius: 2px; font-weight: 500; transition: background 0.3s; }
-
-        @media (max-width: 960px) {
-          .k-hero { padding: 60px 28px 40px; }
-          .k-body { padding: 48px 28px 80px; }
-          .k-grid { grid-template-columns: 1fr; gap: 48px; }
-        }
-
-        @media (max-width: 600px) {
-          .k-hero { padding: 48px 20px 36px; }
-          .k-body { padding: 36px 16px 60px; }
-          .k-form-row { grid-template-columns: 1fr; gap: 0; }
-          .k-grid { gap: 40px; }
-        }
-      `}</style>
-
       <NavBar lang={lang} setLang={setLang} />
-
-      <div className="k-hero">
-        <div className="k-hero-inner">
-          <div className="k-tag">
-            <span className="k-tag-line" />
-            {t.tag}
-          </div>
-          <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: "clamp(36px,5vw,72px)", color: "var(--sage2)", fontWeight: 400, lineHeight: 1.1, whiteSpace: "pre-line" }}>
-            {t.title}
-          </h1>
-        </div>
-      </div>
-
-      <div className="k-body">
-        <div className="k-grid">
-
-          {/* FORM */}
-          <div>
-            <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 28, color: "var(--sage2)", marginBottom: 32 }}>{t.formTitle}</h2>
-            <div className="k-form-row">
-              <input ref={nameRef} className="k-field" placeholder={t.fields.name} />
-              <input ref={emailRef} className="k-field" placeholder={t.fields.email} type="email" />
-            </div>
-            <input ref={phoneRef} className="k-field" placeholder={t.fields.phone} type="tel" />
-            <input ref={subjectRef} className="k-field" placeholder={t.fields.subject} />
-            <textarea ref={messageRef} className="k-textarea" placeholder={t.fields.message} />
-            {error && <p style={{ color: "#b87060", fontSize: 13, marginBottom: 12 }}>{error}</p>}
-            {sent && <p style={{ color: "#4a5e4a", fontSize: 13, marginBottom: 12 }}>✓ {lang === "de" ? "Nachricht erfolgreich gesendet!" : "Message sent successfully!"}</p>}
-            <button
-              onClick={handleSubmit}
-              disabled={sending}
-              className="k-send-btn"
-              style={{ background: sent ? "var(--sage)" : "var(--rosedark)", opacity: sending ? 0.7 : 1, cursor: sending ? "wait" : "pointer" }}>
-              {sending ? (lang === "de" ? "Wird gesendet..." : "Sending...") : sent ? t.fields.sent : t.fields.send}
-            </button>
-          </div>
-
-          {/* INFO */}
-          <div>
-            <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 28, color: "var(--sage2)", marginBottom: 36 }}>{t.infoTitle}</h2>
-
-            <div className="k-info-item">
-              <div className="k-info-label">📞 Telefon</div>
-              <a href="tel:0442440990" className="k-info-link">044 244 09 90</a>
-            </div>
-            <div className="k-info-item">
-              <div className="k-info-label">📧 E-Mail</div>
-              <a href="mailto:info@med-esthec.ch" className="k-info-link">info@med-esthec.ch</a>
-            </div>
-            <div className="k-info-item">
-              <div className="k-info-label">🕐 {t.hours}</div>
-              <p style={{ fontSize: 14, color: "var(--text)", lineHeight: 1.9, whiteSpace: "pre-line" }}>{t.hoursVal}</p>
-            </div>
-            <div className="k-info-item">
-              <div className="k-info-label">📍 {t.address}</div>
-              <p style={{ fontSize: 13, color: "var(--rosedark)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 4 }}>Praxis am Seefeld</p>
-              <p style={{ fontSize: 14, color: "var(--text)", lineHeight: 1.9, whiteSpace: "pre-line", marginBottom: 10 }}>{t.addressVal}</p>
-              <a href="https://www.google.com/maps/dir/?api=1&destination=Seefeldstrasse+187,+8008+Zürich"
-                target="_blank" rel="noopener noreferrer"
-                style={{ fontSize: 12, color: "var(--rosedark)", textDecoration: "none", letterSpacing: "0.1em", textTransform: "uppercase", fontWeight: 500 }}>
-                {t.directions}
-              </a>
-              <div style={{ marginTop: 20, paddingTop: 16, borderTop: "1px dashed var(--border)" }}>
-                <p style={{ fontSize: 13, color: "var(--rosedark)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 4 }}>{t.address2Label}</p>
-                <p style={{ fontSize: 14, color: "var(--text)", lineHeight: 1.9, whiteSpace: "pre-line", marginBottom: 10 }}>{t.address2Val}</p>
-                <a href="https://www.google.com/maps/dir/?api=1&destination=Badenerstrasse+621,+8048+Zürich"
-                  target="_blank" rel="noopener noreferrer"
-                  style={{ fontSize: 12, color: "var(--rosedark)", textDecoration: "none", letterSpacing: "0.1em", textTransform: "uppercase", fontWeight: 500 }}>
-                  {t.directions}
-                </a>
+      <main>
+        <PageHero tag={t.tag} title={t.title} />
+        <Wrap className={`${s.section} ${s.contact}`}>
+          <div className={s.formSide}>
+            <h2>{t.formTitle}</h2>
+            <form ref={form} className={f.form} method="post" noValidate onSubmit={handleSubmit}>
+              <div className={f.two}>
+                <label className={f.field}>{t.fields.name}<input autoComplete="name" {...required("name")} /></label>
+                <label className={f.field}>
+                  {t.fields.email}
+                  <input type="email" inputMode="email" autoComplete="email" spellCheck={false} {...required("email")} />
+                </label>
               </div>
-            </div>
-
-            <div className="k-map">
-              <iframe
-                src="https://maps.google.com/maps?q=Seefeldstrasse+187,+8008+Z%C3%BCrich&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                width="100%" height="220" style={{ border: 0, display: "block" }}
-                allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-
-            <div className="k-book-cta">
-              <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: 22, color: "var(--sage2)", marginBottom: 10 }}>{t.bookTitle}</div>
-              <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.7, marginBottom: 20 }}>{t.bookText}</p>
-              <a href="https://app.arzt-direkt.de/hausarztpraxis-zuerich/booking"
-                target="_blank" rel="noopener noreferrer"
-                style={{ display: "inline-block", padding: "12px 28px", background: "var(--sage)", color: "white", textDecoration: "none", fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", borderRadius: 2, fontWeight: 500 }}>
-                {t.bookBtn}
-              </a>
-            </div>
+              <label className={f.field}>{t.fields.phone}<input name="phone" type="tel" autoComplete="tel" /></label>
+              <label className={f.field}>{t.fields.subject}<input name="subject" /></label>
+              <label className={f.field}>{t.fields.message}<textarea rows={6} {...required("message")} /></label>
+              <Button type="submit" full disabled={status === "sending"}>
+                {status === "sending" ? t.sending : status === "sent" ? t.fields.sent : t.fields.send}
+              </Button>
+              <p id="form-status" role="status" className={`${f.status}${problem ? ` ${f.problem}` : ""}`}>
+                {status === "sent" && t.success}
+                {status === "required" && t.required}
+                {status === "failed" && t.failed}
+              </p>
+            </form>
           </div>
 
-        </div>
-      </div>
-
+          <div>
+            <h2>{t.infoTitle}</h2>
+            <dl className={s.info}>
+              <div><dt>📞 Telefon</dt><dd><PhoneLink /></dd></div>
+              <div><dt>📧 E-Mail</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
+              <div><dt>🕐 {t.hours}</dt><dd>{t.hoursVal}</dd></div>
+              <div>
+                <dt>📍 {t.address}</dt>
+                <dd>
+                  <strong>Praxis am Seefeld</strong>
+                  <p>{t.addressVal}</p>
+                  <a href="https://www.google.com/maps/dir/?api=1&destination=Seefeldstrasse+187,+8008+Zürich"
+                    target="_blank" rel="noopener noreferrer">{t.directions}</a>
+                </dd>
+                <dd>
+                  <strong>{t.address2Label}</strong>
+                  <p>{t.address2Val}</p>
+                  <a href="https://www.google.com/maps/dir/?api=1&destination=Badenerstrasse+621,+8048+Zürich"
+                    target="_blank" rel="noopener noreferrer">{t.directions}</a>
+                </dd>
+              </div>
+            </dl>
+            <iframe className={s.map} title="Google Maps: Seefeldstrasse 187, 8008 Zürich"
+              src="https://maps.google.com/maps?q=Seefeldstrasse+187,+8008+Z%C3%BCrich&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <Card>
+              <h3>{t.bookTitle}</h3>
+              <p>{t.bookText}</p>
+              <BookingButton>{t.bookBtn}</BookingButton>
+            </Card>
+          </div>
+        </Wrap>
+      </main>
       <Footer lang={lang} />
     </>
   );
