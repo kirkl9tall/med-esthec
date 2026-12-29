@@ -92,7 +92,7 @@ export default function LipolyseZuerichPage() {
         ]} />
 
         <DoctorCard alt="Dipl. Arzt Awad Abuawad — Lipolyse Zürich" role="Ärztliche Beratung">
-          Als Praxisleiter und Arzt für Allgemeinmedizin FMH berät Dipl. Arzt Abuawad Sie ehrlich über Machbarkeit und zu erwartende Ergebnisse für eine harmonische Körperkontur.
+          Als Praxisleiter und Praktischer Arzt berät Dipl. Arzt Abuawad Sie ehrlich über Machbarkeit und zu erwartende Ergebnisse für eine harmonische Körperkontur.
         </DoctorCard>
 
         <h2>Häufige Fragen zur Lipolyse (FAQ)</h2>

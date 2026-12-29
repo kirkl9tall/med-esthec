@@ -76,7 +76,6 @@ const NETWORK = [
   { label: "Praxis Altstetten", href: "https://praxis-altstetten.ch" },
   { label: "Praxis Dübendorf", href: "https://hausarztpraxis-duebendorf.ch" },
   { label: "Praxis Winterthur", href: "https://hausarztpraxis-winterthur.ch" },
-  { label: "Spitex Jerumed", href: "https://spitex-jerumed.ch" },
 ];
 
 export default function Footer({ lang }: { lang: Lang }) {

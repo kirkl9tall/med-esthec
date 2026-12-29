@@ -55,7 +55,7 @@ export default function Page() {
         { q: "Wie lange dauert eine Infusionssitzung?", a: "Eine Infusion dauert in der Regel zwischen 30 und 45 Minuten, je nach gewählter Zusammensetzung und Flüssigkeitsmenge." },
         { q: "Wie schnell spüre ich die Wirkung?", a: "Viele Patientinnen und Patienten berichten von einem sofortigen Gefühl der Frische und Wachheit noch während oder unmittelbar nach der Infusion. Der volle Effekt auf Hautbild und Immunsystem entfaltet sich in den Folgetagen." },
         { q: "Wie oft sollte man eine Infusion durchführen?", a: "Für einen optimalen Energieschub empfiehlt sich eine Serie von 3 bis 5 Infusionen im Abstand von 1 bis 2 Wochen. Zur Erhaltung genügt eine monatliche Auffrischung." },
-        { q: "Gibt es Kontraindikationen?", a: "Vor jeder Infusion prüft Dipl. Arzt Awad Abuawad eventuelle Vorerkrankungen (z.B. Niereninsuffizienz, Herzschwäche oder G6PD-Mangel bei Vitamin C), um absolute Sicherheit zu garantieren." },
+        { q: "Gibt es Kontraindikationen?", a: "Vor jeder Infusion prüft Dipl. Arzt Awad Abuawad eventuelle Vorerkrankungen (z.B. Niereninsuffizienz, Herzschwäche oder G6PD-Mangel bei Vitamin C), um Risiken möglichst früh zu erkennen." },
       ]}
     />
   );

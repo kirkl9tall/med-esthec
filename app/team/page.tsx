@@ -17,25 +17,25 @@ const teamMembers: TeamMember[] = [
     name: "Dipl. Arzt Awad Abuawad",
     img: "/doc2.webp",
     de: {
-      role: "Praxisleitung & Allgemeinmedizin FMH",
-      desc: "Als Praxisleiter verbindet Dipl. Arzt Awad Abuawad über 20 Jahre fundierte klinische Praxiserfahrung mit spezialisierter Expertise in der modernen ästhetischen Medizin. Er steht für höchste medizinische Behandlungsqualität, Schweizer Präzision und natürliche Ergebnisse ohne künstliche Übertreibung. Eidgenössisches Diplom und FMH-Anerkennung in der Schweiz.",
-      specialties: ["Allgemeinmedizin FMH", "Ästhetische Medizin", "Minimal-invasive Injektionen", "Faltenbehandlung & Hyaluron", "Endolifting Laser"],
+      role: "Praxisleitung & Praktischer Arzt",
+      desc: "Dipl. Arzt Awad Abuawad leitet MedEsthec als Praktischer Arzt. Er steht für höchste medizinische Behandlungsqualität, Schweizer Präzision und natürliche Ergebnisse ohne künstliche Übertreibung. Er spricht Deutsch und Arabisch.",
+      specialties: ["Ästhetische Medizin", "Minimal-invasive Injektionen", "Faltenbehandlung & Hyaluron", "Endolifting Laser"],
       cv: [
         { period: "Seit 2024", title: "Praxisleitung MedEsthec Zürich", sub: "Zentren für ästhetische Medizin in Zürich Seefeld & Altstetten" },
-        { period: "Über 20 Jahre", title: "Ambulante medizinische Grundversorgung", sub: "Klinische Praxiserfahrung und Praxisverbund im Kanton Zürich" },
-        { period: "Klinische Weiterbildung", title: "Innere Medizin, Chirurgie & Notfallmedizin", sub: "Fundierte Spitalausbildung und klinische Rotationen" },
-        { period: "Studium & Diplom", title: "Eidgenössisches Diplom in Medizin (Schweiz)", sub: "Anerkennung FMH für Allgemeinmedizin und ambulante Behandlungen" },
+        { period: "2018", title: "Eidgenössischer Titel Praktischer Arzt", sub: "" },
+        { period: "Seit 2016", title: "In der Schweiz anerkannt", sub: "" },
+        { period: "2014", title: "Staatsexamen in Deutschland", sub: "" },
       ],
     },
     en: {
-      role: "Practice Director & General Medicine FMH",
-      desc: "As medical director, Dipl. Arzt Awad Abuawad combines over 20 years of clinical medical experience with specialized expertise in advanced aesthetic medicine. He stands for top Swiss medical treatment standards, natural outcomes, and patient-centered care. Federal medical diploma and FMH recognition in Switzerland.",
-      specialties: ["General Medicine FMH", "Aesthetic Medicine", "Minimally Invasive Injectables", "Wrinkle Treatment & Hyaluron", "Endolifting Laser"],
+      role: "Practice Director & General Practitioner (Praktischer Arzt)",
+      desc: "Dipl. Arzt Awad Abuawad leads MedEsthec as a general practitioner (Praktischer Arzt). He stands for top medical treatment quality, Swiss precision and natural results without artificial exaggeration. He speaks German and Arabic.",
+      specialties: ["Aesthetic Medicine", "Minimally Invasive Injectables", "Wrinkle Treatment & Hyaluron", "Endolifting Laser"],
       cv: [
         { period: "Since 2024", title: "Medical Director, MedEsthec Zurich", sub: "Aesthetic medicine centers in Zurich Seefeld & Altstetten" },
-        { period: "Over 20 Years", title: "Outpatient Medical Care in Canton Zurich", sub: "Extensive clinical practice and medical network leadership" },
-        { period: "Clinical Residency", title: "Internal Medicine, Surgery & Emergency Care", sub: "Comprehensive hospital rotations and clinical training" },
-        { period: "Medical Degree", title: "Federal Diploma in Medicine (Switzerland)", sub: "FMH certified for primary care and aesthetic procedures" },
+        { period: "2018", title: "Federal title Praktischer Arzt (general practitioner)", sub: "" },
+        { period: "Since 2016", title: "Recognised in Switzerland", sub: "" },
+        { period: "2014", title: "State examination in Germany", sub: "" },
       ],
     },
   },
@@ -46,8 +46,8 @@ export default function TeamPage() {
   const [expanded, setExpanded] = useState<string | null>(null);
 
   const t = {
-    de: { tag: "Unser Team", title: "Experten,\ndenen Sie vertrauen können", sub: "Wir heissen Sie herzlich Willkommen", book: "Termin vereinbaren", expertise: "Schwerpunkte", career: "Werdegang", showMore: "Werdegang anzeigen", showLess: "Schliessen" },
-    en: { tag: "Our Team", title: "Experts\nyou can trust", sub: "We warmly welcome you", book: "Book appointment", expertise: "Expertise", career: "Career", showMore: "Show career", showLess: "Close" },
+    de: { tag: "Unser Team", title: "Ein Team,\ndem Sie vertrauen können", sub: "Wir heissen Sie herzlich Willkommen", book: "Termin vereinbaren", expertise: "Schwerpunkte", career: "Werdegang", showMore: "Werdegang anzeigen", showLess: "Schliessen" },
+    en: { tag: "Our Team", title: "A team\nyou can trust", sub: "We warmly welcome you", book: "Book appointment", expertise: "Expertise", career: "Career", showMore: "Show career", showLess: "Close" },
   }[lang];
 
   return (

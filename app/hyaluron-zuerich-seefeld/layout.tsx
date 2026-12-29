@@ -68,7 +68,7 @@ const jsonLd = {
     "@type": "Physician",
     "@id": "https://www.med-esthec.ch/#dr-awad-abuawad",
     name: "Dipl. Arzt Awad Abuawad",
-    jobTitle: "Praxisleitung & Facharzt für Allgemeinmedizin FMH, Ästhetische Medizin",
+    jobTitle: "Praxisleitung & Praktischer Arzt, Ästhetische Medizin",
   },
   offers: [
     { "@type": "Offer", name: "Lippenaufbau / Lippenkontur 0.5 – 1.0 ml", price: "350", priceCurrency: "CHF" },

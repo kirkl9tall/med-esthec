@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "MedEsthec Altstetten",
     "Termin buchen Ästhetische Medizin Zürich",
     "Faltenbehandlung Zürich Termin",
-    "Dr Awad Abuawad Kontakt",
+    "Dipl. Arzt Awad Abuawad Kontakt",
     "Seefeldstrasse 187 Zürich",
     "Badenerstrasse 621 Zürich",
     "Ästhetik Praxis Zürich Öffnungszeiten",
@@ -42,7 +42,6 @@ export default function KontaktLayout({
     "url": "https://www.med-esthec.ch/kontakt",
     "telephone": "+41 44 244 09 90",
     "email": "info@med-esthec.ch",
-    "medicalSpecialty": "Dermatology",
     "availableService": [
       { "@type": "MedicalProcedure", "name": "Faltenbehandlung Zürich" },
       { "@type": "MedicalProcedure", "name": "Hyaluron Filler Zürich" },
@@ -73,6 +72,12 @@ export default function KontaktLayout({
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Saturday"],
             "opens": "10:00",
+            "closes": "13:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Saturday"],
+            "opens": "14:00",
             "closes": "18:00"
           }
         ]

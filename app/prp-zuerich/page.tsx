@@ -91,8 +91,8 @@ export default function PRPZuerichPage() {
           { title: "Regeneration", desc: "Sofort gesellschaftsfähig. Keine Ausfallzeit, leichte Rötungen klingen nach wenigen Stunden ab." },
         ]} />
 
-        <DoctorCard alt="Dipl. Arzt Awad Abuawad — PRP Spezialist Zürich" role="Ärztliche Leitung">
-          Als erfahrener Mediziner FMH legt Dipl. Arzt Abuawad grössten Wert auf sterile Laborstandards und eine individuelle Dosierung für optimale biologische Ergebnisse.
+        <DoctorCard alt="Dipl. Arzt Awad Abuawad — PRP Zürich" role="Ärztliche Leitung">
+          Als Praktischer Arzt legt Dipl. Arzt Abuawad grössten Wert auf sterile Laborstandards und eine individuelle Dosierung für optimale biologische Ergebnisse.
         </DoctorCard>
 
         <h2>Häufige Fragen zur PRP Behandlung (FAQ)</h2>

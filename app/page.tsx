@@ -36,7 +36,7 @@ export default function Home() {
         "founder": {
           "@type": "Physician",
           "name": "Dipl. Arzt Awad Abuawad",
-          "jobTitle": "Praxisleitung & Allgemeinmedizin FMH"
+          "jobTitle": "Praxisleitung & Praktischer Arzt"
         }
       },
       {
@@ -77,11 +77,6 @@ export default function Home() {
             <RingPhoto className={s.photo} src="/img-1.webp" alt="" width={1100} height={1280} priority
               sizes="(max-width: 900px) 76vw, 482px" />
           </Wrap>
-          <dl className={s.stats}>
-            {t.stats.map((stat) => (
-              <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>
-            ))}
-          </dl>
         </section>
 
         <section className={s.section} id="behandlungen">

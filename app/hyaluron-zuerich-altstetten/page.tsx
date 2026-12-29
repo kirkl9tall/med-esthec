@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: "Wer führt die Filler-Behandlung in Altstetten durch?",
-    a: "Alle Injektionen werden persönlich durch Dipl. Arzt Awad Abuawad (Facharzt für Allgemeinmedizin FMH mit langjähriger Spezialisierung auf ästhetische Medizin) durchgeführt. Sie geniessen höchste Schweizer Behandlungsstandards und fundierte anatomische Sicherheit.",
+    a: "Alle Injektionen werden persönlich durch Dipl. Arzt Awad Abuawad (Praktischer Arzt) durchgeführt. Sie geniessen höchste Schweizer Behandlungsstandards und fundierte anatomische Sicherheit.",
   },
   {
     q: "Wie lange hält das Hyaluron-Ergebnis an?",

@@ -91,7 +91,7 @@ export default function GesichtsverjuengungPage() {
         </div>
 
         <p>
-          Gezielte <strong>Gesichtsverjüngung Zürich</strong>, schonende <strong>Anti-Aging Behandlung Zürich</strong> und fundierte <strong>Hautverjüngung Gesicht</strong>. Entdecken Sie Verfahren zur <strong>Behandlung feiner Falten</strong> und professionelle <strong>ästhetische Gesichtsbehandlung Zürich</strong> unter erfahrener ärztlicher Leitung.
+          Gezielte <strong>Gesichtsverjüngung Zürich</strong>, schonende <strong>Anti-Aging Behandlung Zürich</strong> und fundierte <strong>Hautverjüngung Gesicht</strong>. Entdecken Sie Verfahren zur <strong>Behandlung feiner Falten</strong> und professionelle <strong>ästhetische Gesichtsbehandlung Zürich</strong> unter ärztlicher Leitung.
         </p>
 
         <Tags items={[
@@ -110,7 +110,7 @@ export default function GesichtsverjuengungPage() {
               title="Behandlungsübersicht"
               book="Termin online vereinbaren"
               facts={[
-                { label: "Ärztliche Leitung", val: "Erfahrene FMH-Ärzte" },
+                { label: "Ärztliche Leitung", val: "Dipl. Arzt Awad Abuawad" },
                 { label: "Erfolgsgarantie", val: "Keine (individuell)" },
                 { label: "Materialien", val: "100% Original CE" },
                 { label: "Beratung", val: "Vor jeder Behandlung" },

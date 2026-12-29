@@ -48,7 +48,7 @@ export default function EndoliftingSeefeldPage() {
               book="Beratung im Seefeld buchen"
               facts={[
                 { label: "Standort", val: "Seefeldstrasse 187, 8008 Zürich" },
-                { label: "Facharzt", val: "Dipl. Arzt Awad Abuawad" },
+                { label: "Arzt", val: "Dipl. Arzt Awad Abuawad" },
                 { label: "Preise Doppelkinn", val: "ab CHF 1'400.–" },
                 { label: "Preise Jawline & Hals", val: "ab CHF 1'800.–" },
                 { label: "Behandlungsdauer", val: "45 – 60 Minuten" },
@@ -91,7 +91,7 @@ export default function EndoliftingSeefeldPage() {
           { title: "Untere Gesichtshälfte", desc: "Harmonische Ganzheitsbehandlung von Marionettenfalten, Wangenerschlaffung und Kinnbereich in einer einzigen ambulanten Sitzung." },
         ]} />
 
-        <DoctorCard alt="Dipl. Arzt Awad Abuawad Endolifting Spezialist Zürich" role="Praxisleitung & Allgemeinmedizin FMH · Ästhetische Medizin">
+        <DoctorCard alt="Dipl. Arzt Awad Abuawad — Endolifting Zürich" role="Praxisleitung & Praktischer Arzt · Ästhetische Medizin">
           «Endolifting ist eines der wirkungsvollsten Verfahren der modernen ästhetischen Medizin: Wir erzielen bemerkenswerte Straffungsergebnisse ohne einen einzigen Hautschnitt, ohne Skalpell und unter reiner Lokalanästhesie.»
         </DoctorCard>
 

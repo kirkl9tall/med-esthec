@@ -92,7 +92,7 @@ const jsonLd = {
     "@type": "Physician",
     "@id": "https://www.med-esthec.ch/#dr-awad-abuawad",
     name: "Dipl. Arzt Awad Abuawad",
-    alternateName: ["Awad Abuawad", "Abuawad Awad", "Dr. Abuawad"],
+    alternateName: ["Awad Abuawad", "Abuawad Awad"],
     jobTitle: "Praxisleitung & Ästhetische Medizin",
     worksFor: { "@id": "https://www.med-esthec.ch/#clinic" },
   },
