@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { getArticles } from "@/lib/ratgeber";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://www.med-esthec.ch";
@@ -16,6 +17,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: lastMod,
     changeFrequency: "monthly",
     priority: 0.8
+  }));
+
+  // Articles carry their real date. Newest first, so the first date is also the date of the overview.
+  const articles = getArticles();
+  const ratgeberUrls: MetadataRoute.Sitemap = articles.length === 0 ? [] : [
+    { path: "", date: articles[0].date },
+    ...articles.map(({ slug, date }) => ({ path: `/${slug}`, date })),
+  ].map(({ path, date }) => ({
+    url: `${base}/ratgeber${path}`,
+    ...(date && { lastModified: date }),
+    changeFrequency: "monthly",
+    priority: 0.7
   }));
 
   return [
@@ -40,5 +53,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/kontakt`,     lastModified: lastMod, changeFrequency: "yearly",   priority: 0.7 },
     { url: `${base}/impressum`,   lastModified: lastMod, changeFrequency: "yearly",   priority: 0.3 },
     { url: `${base}/privacy`,     lastModified: lastMod, changeFrequency: "yearly",   priority: 0.3 },
+    ...ratgeberUrls,
   ];
 }

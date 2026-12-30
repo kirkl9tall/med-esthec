@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { BookingButton, PhoneLink, Wrap } from "@/components/ui";
+import { useHasArticles } from "@/components/RatgeberProvider";
 import { EMAIL, type Lang } from "@/lib/site";
 import s from "./NavBar.module.css";
 
@@ -25,6 +26,7 @@ const TEXT = {
       { label: "Ablauf", href: "/#ablauf" },
       { label: "Team", href: "/team" },
       { label: "FAQ", href: "/faq" },
+      { label: "Ratgeber", href: "/ratgeber" },
       { label: "Kontakt", href: "/kontakt" },
     ],
   },
@@ -43,6 +45,7 @@ const TEXT = {
       { label: "Your visit", href: "/#ablauf" },
       { label: "Team", href: "/team" },
       { label: "FAQ", href: "/faq" },
+      { label: "Guide", href: "/ratgeber" },
       { label: "Contact", href: "/kontakt" },
     ],
   },
@@ -58,6 +61,8 @@ export default function NavBar({ lang, setLang }: { lang: Lang; setLang: (l: Lan
   const menuBtn = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const t = TEXT[lang];
+  const hasArticles = useHasArticles();
+  const items = t.items.filter((item) => hasArticles || item.href !== "/ratgeber");
 
   // Screen readers need the language of the text that is shown.
   useEffect(() => {
@@ -105,7 +110,7 @@ export default function NavBar({ lang, setLang }: { lang: Lang; setLang: (l: Lan
           </button>
 
           <nav id="hauptmenue" className={`${s.nav}${open ? ` ${s.open}` : ""}`} aria-label={t.nav}>
-            {t.items.map((item) => (
+            {items.map((item) => (
               <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}
                 onClick={() => setOpen(false)}>
                 {item.label}

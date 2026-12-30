@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Wrap } from "@/components/ui";
 import MobileBar from "@/components/MobileBar";
+import { useHasArticles } from "@/components/RatgeberProvider";
 import type { Lang } from "@/lib/site";
 import { openCookieSettings } from "@/lib/stored";
 import s from "./Footer.module.css";
@@ -32,6 +33,7 @@ const TEXT = {
       { label: "Über uns", href: "/ueber-uns" },
       { label: "Team", href: "/team" },
       { label: "FAQ", href: "/faq" },
+      { label: "Ratgeber", href: "/ratgeber" },
       { label: "Kontakt", href: "/kontakt" },
       { label: "Qualität & Zertifizierung", href: "/qualitaet-zertifizierung" },
       { label: "Impressum", href: "/impressum" },
@@ -62,6 +64,7 @@ const TEXT = {
       { label: "About us", href: "/ueber-uns" },
       { label: "Team", href: "/team" },
       { label: "FAQ", href: "/faq" },
+      { label: "Guide", href: "/ratgeber" },
       { label: "Contact", href: "/kontakt" },
       { label: "Quality & Certification", href: "/qualitaet-zertifizierung" },
       { label: "Legal notice", href: "/impressum" },
@@ -80,6 +83,8 @@ const NETWORK = [
 
 export default function Footer({ lang }: { lang: Lang }) {
   const t = TEXT[lang];
+  const hasArticles = useHasArticles();
+  const practiceLinks = t.practiceLinks.filter((l) => hasArticles || l.href !== "/ratgeber");
   return (
     <>
       <footer className={s.footer}>
@@ -99,7 +104,7 @@ export default function Footer({ lang }: { lang: Lang }) {
           </nav>
           <nav aria-label={t.practice}>
             <h2>{t.practice}</h2>
-            {t.practiceLinks.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
+            {practiceLinks.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
           </nav>
           <nav aria-label={t.network}>
             <h2>{t.network}</h2>

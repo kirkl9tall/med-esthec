@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BookingButton, Faq, PhoneButton, Price } from "@/components/ui";
 import { CardGrid, DataTable, FactsCard, GermanPage, PageBody, PageHero, SideBox, Steps } from "@/components/page";
+import RatgeberBox from "@/components/page/RatgeberBox";
 import s from "@/components/page/page.module.css";
 
 const zones = [
@@ -116,6 +117,7 @@ export default function EndoliftingPage() {
               <p>📞 044 244 09 90<br />✉️ info@med-esthec.ch</p>
               <p>Tram 2 & 4 (Fröhlichstrasse / Wildbach)<br />S-Bahn Tiefenbrunnen</p>
             </SideBox>
+            <RatgeberBox treatment="endolifting" />
           </>
         }
       >
