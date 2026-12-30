@@ -48,7 +48,7 @@ export default function HyaluronSeefeldPage() {
               book="Termin im Seefeld buchen"
               facts={[
                 { label: "Standort", val: "Seefeldstrasse 187, 8008 Zürich" },
-                { label: "Facharzt", val: "Dipl. Arzt Awad Abuawad" },
+                { label: "Arzt", val: "Dipl. Arzt Awad Abuawad" },
                 { label: "Preise Lippen", val: "ab CHF 350.–" },
                 { label: "Preise Jawline/Wangen", val: "ab CHF 450.–" },
                 { label: "Dauer", val: "30 – 45 Minuten" },
@@ -91,7 +91,7 @@ export default function HyaluronSeefeldPage() {
           { title: "Nasolabial- & Marionettenfalten", desc: "Direkte und sanfte Anhebung tiefer Falten zwischen Nase und Mundwinkeln sowie herabgezogener Mundwinkel. Lässt das Gesicht sofort erholter und freundlicher wirken." },
         ]} />
 
-        <DoctorCard alt="Dipl. Arzt Awad Abuawad Experte für Hyaluron im Seefeld Zürich" role="Praxisleitung & Allgemeinmedizin FMH · Ästhetische Medizin">
+        <DoctorCard alt="Dipl. Arzt Awad Abuawad — Hyaluron Zürich Seefeld" role="Praxisleitung & Praktischer Arzt · Ästhetische Medizin">
           «Hyaluronsäure ist Kunst und fundierte Anatomie zugleich. Durch den Einsatz stumpfer Mikrokanülen vermeiden wir Blutergüsse und schonen sensible Gefässe. Für maximale Sicherheit steht bei uns immer Hylase zur Verfügung.»
         </DoctorCard>
 

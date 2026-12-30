@@ -47,7 +47,7 @@ const locations = [
   {
     name: "Praxis Felsenau (Wald ZH)",
     addr: "Rosenthalstrasse 7A, 8636 Wald ZH",
-    tel: "055 246 15 15",
+    tel: "055 246 18 55",
     link: "https://praxen-jerumed.ch/clinics/hausarztpraxis-wald",
   },
 ];
@@ -140,7 +140,7 @@ export default function PRPHaareZuerichPage() {
         </CardGrid>
 
         <DoctorCard alt="Dipl. Arzt Awad Abuawad — Ärztliche Leitung Jerumed" role="Ärztliche Leitung Jerumed">
-          Als erfahrener Mediziner stellt Dipl. Arzt Abuawad höchste Standards bei der Gewinnung und Applikation des plättchenreichen Plasmas sicher, um bestmögliche biologische Ergebnisse für Ihre Haardichte zu erzielen.
+          Als Arzt stellt Dipl. Arzt Abuawad höchste Standards bei der Gewinnung und Applikation des plättchenreichen Plasmas sicher, um bestmögliche biologische Ergebnisse für Ihre Haardichte zu erzielen.
         </DoctorCard>
 
         <h2>Häufig gestellte Fragen (FAQ)</h2>

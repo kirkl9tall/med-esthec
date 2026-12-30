@@ -54,7 +54,7 @@ export default function Page() {
         { q: "Wie viel kostet das Beratungsgespräch bei MedEsthec?", a: "Die Erstberatung kostet CHF 100.–. Wenn Sie innerhalb von 30 Tagen eine Behandlung buchen, wird dieser Betrag vollständig auf Ihre Behandlungskosten angerechnet, sodass die Beratung für Sie de facto kostenlos ist." },
         { q: "Wie lange dauert der Beratungstermin?", a: "Wir reservieren in der Regel 30 bis 45 Minuten für Sie, damit genügend Zeit bleibt, um alle Ihre Fragen in Ruhe und ohne Zeitdruck zu beantworten." },
         { q: "Kann eine Behandlung direkt im Anschluss an die Beratung durchgeführt werden?", a: "Ja, bei Behandlungen wie Mesotherapie oder kleineren Hyaluron-Arealen ist eine direkte Durchführung nach der Beratung häufig möglich. Bitte erwähnen Sie diesen Wunsch bei der Terminbuchung." },
-        { q: "Wer führt die Beratung durch?", a: "Alle Beratungsgespräche werden persönlich von Dipl. Arzt Awad Abuawad (Allgemeinmedizin FMH, Spezialisierung auf ästhetische Medizin) geleitet." },
+        { q: "Wer führt die Beratung durch?", a: "Alle Beratungsgespräche werden persönlich von Dipl. Arzt Awad Abuawad (Praktischer Arzt) geleitet." },
         { q: "Muss ich mich am Tag der Beratung direkt entscheiden?", a: "Nein, keineswegs. Wir legen grossen Wert auf Bedenkzeit. Sie erhalten Ihren Behandlungsplan und können in aller Ruhe zu Hause entscheiden." },
       ]}
     />

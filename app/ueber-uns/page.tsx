@@ -4,7 +4,6 @@ import { CardGrid, FactsCard, GermanPage, PageBody, PageHero, SideBox } from "@/
 import s from "@/components/page/page.module.css";
 
 const stats = [
-  { value: "15+", label: "Jahre Erfahrung" },
   { value: "2", label: "Zürcher Standorte" },
   { value: "100%", label: "Minimal-invasiv" },
 ];
@@ -50,10 +49,10 @@ const services = [
 
 const facts = [
   { label: "Praxisleitung", val: "Dipl. Arzt Awad Abuawad" },
-  { label: "Qualifikation", val: "Allgemeinmedizin FMH" },
+  { label: "Qualifikation", val: "Praktischer Arzt" },
   { label: "Telefon", val: "044 244 09 90" },
   { label: "E-Mail", val: "info@med-esthec.ch" },
-  { label: "Sprechzeiten", val: "Mi & Fr 14–18 | Sa 10–18" },
+  { label: "Sprechzeiten", val: "Mi & Fr 14–18\nSa 10:00–13:00 und 14:00–18:00" },
 ];
 
 export default function UeberUnsPage() {
@@ -67,7 +66,7 @@ export default function UeberUnsPage() {
         actions={<><BookingButton>Termin online vereinbaren</BookingButton><PhoneButton /></>}
       >
         <p>
-          Willkommen bei MedEsthec — Ihrer Praxis für evidenzbasierte, minimal-invasive ästhetische Medizin in Zürich. Geleitet von <strong>Dipl. Arzt Awad Abuawad</strong> (Allgemeinmedizin FMH), verbinden wir fundiertes medizinisches Fachwissen mit feinem Sinn für natürliche Proportionen und individuelle Harmonie.
+          Willkommen bei MedEsthec — Ihrer Praxis für evidenzbasierte, minimal-invasive ästhetische Medizin in Zürich. Geleitet von <strong>Dipl. Arzt Awad Abuawad</strong> (Praktischer Arzt), verbinden wir fundiertes medizinisches Fachwissen mit feinem Sinn für natürliche Proportionen und individuelle Harmonie.
         </p>
       </PageHero>
 
@@ -98,10 +97,10 @@ export default function UeberUnsPage() {
 
         <h2>Ärztliche Leitung: Dipl. Arzt Awad Abuawad</h2>
         <p>
-          Als eidgenössisch diplomierter Arzt und Facharzt für Allgemeinmedizin FMH verfügt Dipl. Arzt Awad Abuawad über mehr als 15 Jahre Praxiserfahrung in der Schweizer Grundversorgung und ästhetischen Medizin. Sein fundiertes anatomisches Wissen über die Gesichtsmuskulatur, Nervenbahnen und Gefässstrukturen garantiert Ihnen höchste Behandlungssicherheit bei jeder Injektion und Laseranwendung.
+          Dipl. Arzt Awad Abuawad hat 2014 das Staatsexamen in Deutschland abgelegt. Seit 2016 ist er in der Schweiz anerkannt, 2018 erhielt er den eidgenössischen Titel Praktischer Arzt. Sein fundiertes anatomisches Wissen über die Gesichtsmuskulatur, Nervenbahnen und Gefässstrukturen ist die Grundlage für eine sorgfältige Behandlung bei jeder Injektion und Laseranwendung.
         </p>
         <p>
-          Durch kontinuierliche Weiterbildung an anerkannten medizinischen Akademien in der Schweiz und international hält er das Behandlungsspektrum von MedEsthec stets auf dem neuesten Stand der klinischen Forschung. Seine Behandlungsphilosophie ist geprägt von Schweizer Präzision, Empathie und der Überzeugung, dass bei ästhetischen Interventionen weniger oft mehr ist.
+          Seine Behandlungsphilosophie ist geprägt von Schweizer Präzision, Empathie und der Überzeugung, dass bei ästhetischen Interventionen weniger oft mehr ist.
         </p>
         <dl className={s.stats}>
           {stats.map((stat) => (

@@ -92,7 +92,7 @@ export default function MesotherapieZuerichPage() {
         ]} />
 
         <DoctorCard alt="Dipl. Arzt Awad Abuawad — Mesotherapie Zürich" role="Ärztliche Betreuung">
-          Als Facharzt für Allgemeinmedizin FMH mit langjähriger Spezialisierung auf ästhetische Gesichtsbehandlungen stellt Dipl. Arzt Abuawad höchste Ansprüche an Reinheit der Präparate und anatomische Präzision.
+          Als Praktischer Arzt stellt Dipl. Arzt Abuawad höchste Ansprüche an Reinheit der Präparate und anatomische Präzision.
         </DoctorCard>
 
         <h2>Häufige Fragen zur Mesotherapie (FAQ)</h2>

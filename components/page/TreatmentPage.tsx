@@ -17,7 +17,7 @@ const MORE: { slug: string; name: string; photo: PhotoSrc }[] = [
 ];
 
 const CHECKS = [
-  "✓ Schweizer Fachkompetenz (FMH)",
+  "✓ Ärztlich geleitete Praxis",
   "✓ Evidenzbasierte Ästhetik",
   "✓ Höchste Schweizer Sicherheitsstandards",
   "✓ Zentrale Lage in Zürich Seefeld",
@@ -115,7 +115,7 @@ export default function TreatmentPage({
           </>
         )}
 
-        <DoctorCard alt="Dipl. Arzt Awad Abuawad" role="Praxisleiter & Facharzt für Allgemeine Innere Medizin FMH">
+        <DoctorCard alt="Dipl. Arzt Awad Abuawad" role="Praxisleiter & Praktischer Arzt">
           «In der ästhetischen Medizin geht es nicht um künstliche Veränderungen, sondern darum, Ihre natürliche Frische und Harmonie zu betonen. Mit fundiertem medizinischen Wissen und feinsten Techniken erzielen wir Ergebnisse, die erholt und authentisch wirken.»
         </DoctorCard>
 

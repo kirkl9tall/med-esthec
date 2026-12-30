@@ -58,7 +58,7 @@ const faqs = {
     },
     {
       q: "Wer sind die Ärzte bei MedEsthec Zürich?",
-      a: "MedEsthec wird von Dipl. Arzt Awad Abuawad (Praxisleitung, Allgemeinmedizin FMH) geführt. Unser Team steht für höchste Behandlungsqualität und moderne, evidenzbasierte ästhetische Medizin.",
+      a: "MedEsthec wird von Dipl. Arzt Awad Abuawad (Praxisleitung, Praktischer Arzt) geführt. Unser Team steht für höchste Behandlungsqualität und moderne, evidenzbasierte ästhetische Medizin.",
     },
   ],
   en: [
@@ -100,7 +100,7 @@ const faqs = {
     },
     {
       q: "Who are the doctors at MedEsthec Zurich?",
-      a: "MedEsthec is led by Dipl. Arzt Awad Abuawad (Practice Director, General Medicine FMH). Our team stands for the highest treatment quality and modern, evidence-based aesthetic medicine.",
+      a: "MedEsthec is led by Dipl. Arzt Awad Abuawad (Practice Director, General Practitioner). Our team stands for the highest treatment quality and modern, evidence-based aesthetic medicine.",
     },
   ],
 };

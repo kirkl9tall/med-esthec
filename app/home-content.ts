@@ -13,7 +13,6 @@ export const PHOTOS = {
 
 interface HomeContent {
   hero: { title: string; text: string; book: string; all: string };
-  stats: { value: string; label: string }[];
   treatments: {
     title: string;
     more: string;
@@ -56,11 +55,6 @@ export const HOME: Record<Lang, HomeContent> = {
       book: "Termin online buchen",
       all: "Alle Behandlungen",
     },
-    stats: [
-      { value: "15+", label: "Jahre Erfahrung" },
-      { value: "20+", label: "Behandlungen" },
-      { value: "2", label: "Standorte in Zürich" },
-    ],
     treatments: {
       title: "Behandlungen für Gesicht und Körper",
       more: "Alle Behandlungen ansehen",
@@ -160,11 +154,6 @@ export const HOME: Record<Lang, HomeContent> = {
       book: "Book online",
       all: "All treatments",
     },
-    stats: [
-      { value: "15+", label: "Years of experience" },
-      { value: "20+", label: "Treatments" },
-      { value: "2", label: "Locations in Zurich" },
-    ],
     treatments: {
       title: "Treatments for face and body",
       more: "See all treatments",

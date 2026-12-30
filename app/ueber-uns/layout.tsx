@@ -1,10 +1,10 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Über uns — Dr. Awad Abuawad | MedEsthec Zürich",
+  title: "Über uns — Dipl. Arzt Awad Abuawad | MedEsthec Zürich",
   description: "MedEsthec Zürich: Lernen Sie Dipl. Arzt Awad Abuawad und unsere Praxis für minimal-invasive ästhetische Medizin in Zürich Seefeld kennen.",
   keywords: [
-    "Dipl. Arzt Awad Abuawad", "Dr. Awad Abuawad", "Dr. Abuawad Zürich", "Awad Abuawad",
+    "Dipl. Arzt Awad Abuawad", "Awad Abuawad",
     "MedEsthec Zürich", "Praxis ästhetische Medizin Zürich", "Über uns MedEsthec",
     "Ästhetische Medizin Zürich Seefeld", "Faltenbehandlung Zürich Arzt", "Ästhetischer Arzt Zürich",
     "Ganzheitliche ästhetische Medizin Zürich", "MedEsthec Seefeldstrasse 187",

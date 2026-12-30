@@ -16,7 +16,7 @@ const TEXT = {
     lead: "In der ästhetischen Medizin stehen Ihre Sicherheit, natürliche Ergebnisse und höchste medizinische Ethik an erster Stelle. MedEsthec Zürich vereint approbierte ärztliche Fachkompetenz, kantonale Bewilligung und 100% Swissmedic-zugelassene Originalpräparate.",
     products: "Transparenz der verwendeten Original-Wirkstoffe",
     productsText: "Im Schweizer Markt für ästhetische Medizin existieren grosse Qualitätsunterschiede. Bei MedEsthec Zürich verwenden wir ausschliesslich behördlich registrierte Schweizer Originalware aus gesicherter pharmazeutischer Herkunft:",
-    ctaTitle: "Vertrauen Sie auf zertifizierte Schweizer Ärztekompetenz",
+    ctaTitle: "Vertrauen Sie auf ärztliche Kompetenz",
     ctaText: "Vereinbaren Sie ein persönliches, unverbindliches Beratungsgespräch an unserem Standort in Zürich Seefeld oder Altstetten.",
     book: "Jetzt Termin vereinbaren",
     badges: [
@@ -29,7 +29,7 @@ const TEXT = {
       { title: "Ausschliesslich approbierte Ärzte", text: "Bei MedEsthec werden sämtliche Injektions- und Hightech-Behandlungen (Hyaluron, PRP, Endolifting) ausschliesslich von qualifizierten, in der Schweiz approbierten Ärzten durchgeführt – niemals von Assistenzpersonal oder Kosmetikerinnen." },
       { title: "Kantonale Praxisbewilligung ZH", text: "Unser Praxisstandort an der Seefeldstrasse 187 in Zürich besitzt die offizielle kantonale Praxis- und Berufsausübungsbewilligung der Gesundheitsdirektion des Kantons Zürich gemäss den strengen Anforderungen des kantonalen Gesundheitsgesetzes." },
       { title: "100% Swissmedic Originalpräparate", text: "Wir verwenden ausschliesslich klinisch geprüfte Originalpräparate weltweit führender Pharmahersteller (Galderma Restylane®, Merz Belotero®, Profhilo®). Jede Ampulle verfügt über eine transparente Chargen-Rückverfolgbarkeit." },
-      { title: "Klinische Hygiene & Sterilisation", text: "Höchste Schweizer Hygienestandards: Validierte Sterilisationsprozesse, sterile Einmalkanülen, antiseptische OP-Präparation und zertifizierte PRP-Zentrifugationssysteme garantieren maximalen Schutz vor Infektionen." },
+      { title: "Klinische Hygiene & Sterilisation", text: "Höchste Schweizer Hygienestandards: Validierte Sterilisationsprozesse, sterile Einmalkanülen, antiseptische OP-Präparation und zertifizierte PRP-Zentrifugationssysteme tragen dazu bei, das Infektionsrisiko zu senken." },
       { title: "Hyaluronidase & Notfallprotokoll", text: "Sicherheit bedeutet Vorbereitung: Unsere Praxis verfügt permanent über vorrätige Hyaluronidase (Hylase) zur sofortigen enzymatischen Auflösung von Hyaluronsäure im seltenen Fall von unerwünschten Reaktionen oder vaskulären Komplikationen." },
       { title: "Diskreter Schweizer Datenschutz", text: "Ihre Privatsphäre und Fotodokumentation sind ein sensibles Gut. Wir erfüllen das neue Schweizer Datenschutzgesetz (nDSG) zu 100%, nutzen sichere Schweizer Server und unterliegen der strikten ärztlichen Schweigepflicht." },
     ],
@@ -42,7 +42,7 @@ const TEXT = {
     lead: "In aesthetic medicine, your safety, natural results, and uncompromising medical ethics come first. MedEsthec Zurich combines licensed physician expertise, cantonal authorization, and 100% Swissmedic-approved authentic preparations.",
     products: "Transparency of Used Authentic Active Ingredients",
     productsText: "Quality standards vary across aesthetic practices. At MedEsthec Zurich, we strictly source officially registered Swiss authentic products from verified pharmaceutical supply chains:",
-    ctaTitle: "Rely on Certified Swiss Medical Physician Expertise",
+    ctaTitle: "Rely on Medical Expertise",
     ctaText: "Book your personal, non-binding consultation at our clinics in Zurich Seefeld or Altstetten.",
     book: "Book Appointment Online",
     badges: [
@@ -54,8 +54,8 @@ const TEXT = {
     pillars: [
       { title: "Exclusively Licensed Physicians", text: "At MedEsthec, all injectable and advanced procedures (Hyaluronic fillers, PRP, Endolifting) are conducted exclusively by licensed Swiss medical doctors – never by non-physician staff or beauticians." },
       { title: "Cantonal Medical Practice License", text: "Our medical facility at Seefeldstrasse 187 in Zurich holds official cantonal operating and practice licenses issued by the Zurich Health Directorate under strict Swiss healthcare regulations." },
-      { title: "100% Swissmedic-Certified Products", text: "We exclusively utilize clinically proven, original preparations from globally recognized pharmaceutical leaders (Galderma Restylane®, Merz Belotero®, Profhilo®). Complete batch traceability is guaranteed." },
-      { title: "Clinical Sterility & Patient Safety", text: "Highest Swiss hygiene standards: Validated sterilization protocols, single-use sterile microcannulas, and certified PRP closed centrifugation systems guarantee complete protection." },
+      { title: "100% Swissmedic-Certified Products", text: "We exclusively utilize clinically proven, original preparations from globally recognized pharmaceutical leaders (Galderma Restylane®, Merz Belotero®, Profhilo®). Every ampoule has transparent batch traceability." },
+      { title: "Clinical Sterility & Patient Safety", text: "Highest Swiss hygiene standards: Validated sterilization protocols, single-use sterile microcannulas, and certified PRP closed centrifugation systems help to reduce the risk of infection." },
       { title: "Emergency Safety & Hylase Protocol", text: "Safety means immediate preparedness: Our clinic permanently maintains ready-to-use Hyaluronidase (Hylase) for instant enzymatic reversal in the rare event of filler complications." },
       { title: "Discreet Swiss Data Privacy (nDSG)", text: "Your personal privacy and photographic documentation are handled with strict discretion. We comply 100% with the Swiss Federal Data Protection Act (nDSG) and physician-patient confidentiality." },
     ],
@@ -64,7 +64,7 @@ const TEXT = {
 
 /* Same in both languages, in the order of the pillars */
 const PILLAR_TAGS = [
-  ["MedBG konform", "Praxisleitung: Dipl. Arzt A. Abuawad", "GLN 7601003391986"],
+  ["MedBG konform", "Praxisleitung: Dipl. Arzt A. Abuawad", "GLN 7601003713350"],
   ["Gesundheitsdirektion Zürich", "Kantonale Bewilligung", "Regelmässige Audits"],
   ["Swissmedic Zulassung", "Lückenlose Kühlkette", "Chargen-Nachweis"],
   ["Schweizer Hygieneplan", "CE-zertifizierte Kits", "Sterilräume"],
@@ -99,8 +99,6 @@ export default function QualitaetZertifizierungPage() {
       "addressCountry": "CH"
     },
     "medicalSpecialty": [
-      "Dermatology",
-      "PlasticSurgery",
       "RegenerativeMedicine"
     ],
     "knowsAbout": [

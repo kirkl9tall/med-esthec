@@ -148,7 +148,7 @@
 .career dd > * { display: block; }
 
 /* About */
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 40px; border-radius: var(--radius-card); background: var(--c-deep); color: var(--c-white); text-align: center; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 40px; border-radius: var(--radius-card); background: var(--c-deep); color: var(--c-white); text-align: center; }
 .stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 26px 10px; }
 .stats dd { color: var(--c-petal); font: 400 2.2rem/1.2 var(--font-title); }
 .icon { font-size: 1.7rem; line-height: 1.4; }
